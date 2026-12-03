@@ -11,7 +11,13 @@ import {
   preferredSlots,
 } from "@/lib/consultationSlots";
 
-type ConsultationMode = "experience-center" | "video-call";
+import {
+  CONSULTATION_MODE_EXPERIENCE,
+  CONSULTATION_MODE_VIRTUAL,
+  type ConsultationModeSlug,
+} from "@/lib/consultationMode";
+
+type ConsultationMode = ConsultationModeSlug;
 type PossessionTimeline =
   | "immediately"
   | "0-3-months"
@@ -149,7 +155,7 @@ function FormSection({
 
       <div className="grid grid-cols-2 gap-4">
         <ConsultationCard
-          active={consultationMode === "experience-center"}
+          active={consultationMode === CONSULTATION_MODE_EXPERIENCE}
           title="Experience Center Visit"
           icon={
             <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -160,10 +166,10 @@ function FormSection({
               <path d="M8 8V5h8v3" />
             </svg>
           }
-          onClick={() => setConsultationMode("experience-center")}
+          onClick={() => setConsultationMode(CONSULTATION_MODE_EXPERIENCE)}
         />
         <ConsultationCard
-          active={consultationMode === "video-call"}
+          active={consultationMode === CONSULTATION_MODE_VIRTUAL}
           title="Virtual meeting"
           icon={
             <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor">
@@ -171,7 +177,7 @@ function FormSection({
               <path d="m21 8-4 2.5v3L21 16V8Z" />
             </svg>
           }
-          onClick={() => setConsultationMode("video-call")}
+          onClick={() => setConsultationMode(CONSULTATION_MODE_VIRTUAL)}
         />
       </div>
 
@@ -387,7 +393,7 @@ function FormSection({
 
 export default function BookConsultationForm() {
   const searchParams = useSearchParams();
-  const [consultationMode, setConsultationMode] = useState<ConsultationMode>("experience-center");
+  const [consultationMode, setConsultationMode] = useState<ConsultationMode>(CONSULTATION_MODE_EXPERIENCE);
   const [selectedDate, setSelectedDate] = useState("");
   const [preferredSlot, setPreferredSlot] = useState("");
   const [propertyName, setPropertyName] = useState("");

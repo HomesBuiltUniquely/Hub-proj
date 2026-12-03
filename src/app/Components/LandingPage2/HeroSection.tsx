@@ -10,6 +10,7 @@ import {
   redirectToLeadThankYou,
   buildLeadThankYouQuery,
 } from "@/lib/postLeadSubmitRedirect";
+import { META_LEAD_DEFAULT_MEETING_TYPE } from "@/lib/consultationMode";
 
 export function HeroSection() {
     const [open, setOpen] = useState(false);
@@ -230,6 +231,8 @@ export function HeroSection() {
                 propertyPin: updatedForm.pincode,
                 propertyType: updatedForm.property,
                 bookASlot: updatedForm.Scheduler,
+                meetingType: META_LEAD_DEFAULT_MEETING_TYPE,
+                meeting_type: META_LEAD_DEFAULT_MEETING_TYPE,
                 verificationStatus: getVerificationStatus(isVerified),
                 otpSuccess: isVerified,
             }),
