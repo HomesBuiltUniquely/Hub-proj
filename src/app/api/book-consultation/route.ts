@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import {
+  normalizeConsultationMode,
+  toCrmMeetingType,
+  toDisplayLabel,
+} from "@/lib/consultationMode";
 
 type LeadDetails = {
   name?: string;
@@ -16,14 +21,6 @@ type ConsultationDetails = {
   propertyName?: string;
   possessionTimeline?: string;
 };
-
-function formatConsultationMode(mode?: string): string {
-  if (mode === "experience-center") return "Experience Center Visit";
-  if (mode === "video-call") return "Video Conference";
-  return mode || "Not provided";
-}
-
-
 
 export async function POST(req: Request) {
   try {
@@ -42,7 +39,8 @@ export async function POST(req: Request) {
       );
     }
 
-    if (!consultationDetails.consultationMode || !consultationDetails.selectedDate || !consultationDetails.preferredSlot) {
+    const consultationMode = normalizeConsultationMode(consultationDetails.consultationMode);
+    if (!consultationMode || !consultationDetails.selectedDate || !consultationDetails.preferredSlot) {
       return NextResponse.json(
         { success: false, message: "Consultation mode, date, and preferred slot are required." },
         { status: 400 }
@@ -127,7 +125,7 @@ export async function POST(req: Request) {
       ${firstFormDetails.budget ? `<p><strong>Budget:</strong> ${firstFormDetails.budget}</p>` : ""}
       <hr />
       <h3>Consultation Details</h3>
-      <p><strong>Consultation Mode:</strong> ${formatConsultationMode(consultationDetails.consultationMode)}</p>
+      <p><strong>Consultation Mode:</strong> ${toDisplayLabel(consultationMode)}</p>
       <p><strong>Preferred Date:</strong> ${consultationDetails.selectedDate || "Not provided"}</p>
       <p><strong>Preferred Slot:</strong> ${consultationDetails.preferredSlot || "Not provided"}</p>
       ${consultationDetails.propertyName || consultationDetails.possessionTimeline ? `
@@ -159,18 +157,15 @@ export async function POST(req: Request) {
 
     try {
       const consultationMeetingDate = `${consultationDetails.selectedDate || ""} ${consultationDetails.preferredSlot || ""}`.trim();
-      const consultationMeetingType = consultationDetails.consultationMode === "video-call"
-        ? "Video Conference"
-        : (consultationDetails.consultationMode === "experience-center"
-            ? "Experience Center"
-            : consultationDetails.consultationMode || null);
+      const crmMeetingType = toCrmMeetingType(consultationMode);
       const consultationPayload = {
         phoneNumber: firstFormDetails.phone,
         name: firstFormDetails.name || null,
         email: firstFormDetails.email || null,
         propertyPin: firstFormDetails.pincode || null,
         budget: firstFormDetails.budget || null,
-        meetingType: consultationMeetingType,
+        consultationMode,
+        meetingType: crmMeetingType,
         meetingDate: consultationMeetingDate || null,
         propertyDetails: consultationDetails.propertyName || null,
         possession: consultationDetails.possessionTimeline || null,

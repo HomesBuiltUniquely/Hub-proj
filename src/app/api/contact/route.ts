@@ -5,6 +5,7 @@ import {
   toCrmVerificationStatus,
 } from '@/lib/leadVerification';
 import { isValidIndianPhone, normalizeIndianPhone } from '@/lib/phoneValidation';
+import { META_LEAD_DEFAULT_MEETING_TYPE } from '@/lib/consultationMode';
 
 export async function POST(req: Request) {
   try {
@@ -134,6 +135,8 @@ export async function POST(req: Request) {
           verificationStatus: crmVerificationStatus,
           otpSuccess: normalizedOtpSuccess,
           budget: resolvedBudget || null,
+          meetingType: META_LEAD_DEFAULT_MEETING_TYPE,
+          meeting_type: META_LEAD_DEFAULT_MEETING_TYPE,
         };
 
         console.log('Sending data to MetaLead API:', metaLeadPayload);
