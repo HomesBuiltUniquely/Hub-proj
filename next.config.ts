@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/interior-designers-in-bangalore/Calculator",
+        destination: "/Calculator",
+        statusCode: 301,
+      },
+    ];
+  },
   turbopack: {
     // Force Turbopack to use this project folder as root.
     root: process.cwd(),
