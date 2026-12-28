@@ -9,7 +9,9 @@ import { SITE_URL } from "./site";
 // They are written in the admin screen (/admin) or by hand. This file reads them and turns them into pages.
 
 const BLOG_DIR = path.join(process.cwd(), "content/new-site/blog");
-const PUBLIC_DIR = path.join(process.cwd(), "public");
+// Keep this path static and photos-only. A join from `public/` is traced into the
+// serverless bundle and would pull in ~450MB of videos (over Vercel's 250MB limit).
+const PHOTOS_DIR = path.join(process.cwd(), "public/assets/photos");
 
 export type Faq = { q: string; a: string };
 export type Post = {
@@ -81,13 +83,17 @@ export function getPost(slug: string): Post | undefined {
 // ---------- pictures ----------
 
 /** Width and height of a picture in public/, so the page can reserve its space before it loads. */
-function publicFile(src: string) {
-  return path.join(PUBLIC_DIR, src.replace(/^\//, ""));
+function photoFile(src: string) {
+  const filename = src.split("/").pop() ?? "";
+  if (!filename || filename.includes("..") || filename.includes("/") || filename.includes("\\")) return "";
+  return path.join(PHOTOS_DIR, filename);
 }
 
 export function imageSize(src: string): { width?: number; height?: number } {
   try {
-    const size = sizeOf(fs.readFileSync(publicFile(src)));
+    const file = photoFile(src);
+    if (!file) return {};
+    const size = sizeOf(fs.readFileSync(file));
     return { width: size.width, height: size.height };
   } catch {
     return {};
@@ -97,7 +103,8 @@ export function imageSize(src: string): { width?: number; height?: number } {
 /** If a smaller "-800" copy of a "-1600" picture exists, offer both so phones load the small one. */
 export function imageSet(src: string): { srcSet?: string; small: string } {
   const small = src.replace(/-(1600|2400)\.webp$/, "-800.webp");
-  if (small !== src && fs.existsSync(publicFile(small))) {
+  const smallFile = photoFile(small);
+  if (small !== src && smallFile && fs.existsSync(smallFile)) {
     const big = Number(src.match(/-(\d+)\.webp$/)?.[1] ?? 1600);
     return { srcSet: `${small} 800w, ${src} ${big}w`, small };
   }

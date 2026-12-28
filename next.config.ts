@@ -14,9 +14,17 @@ const nextConfig: NextConfig = {
     // Force Turbopack to use this project folder as root.
     root: process.cwd(),
   },
-  // The new site keeps photos/videos in public/assets. Keep them out of the server bundle.
+  // Blog pages used to read files from public/, which made Next pack videos into the
+  // serverless function (~450MB, over Vercel's 250MB limit). Keep public/ out of traces.
   outputFileTracingExcludes: {
-    "*": ["public/assets/**/*", "public/uploads/**/*"],
+    "*": [
+      "./public/**/*",
+      "public/**/*",
+      "./public/assets/**/*",
+      "./public/assets/v/**/*",
+    ],
+    "/new/**": ["./public/**/*", "./public/assets/v/**/*"],
+    "/new/blog/**": ["./public/**/*", "./public/assets/v/**/*"],
   },
   images: {
     remotePatterns: [

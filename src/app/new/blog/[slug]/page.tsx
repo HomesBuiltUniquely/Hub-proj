@@ -10,8 +10,9 @@ type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
   return getPosts().map((post) => ({ slug: post.slug }));
 }
-// Posts not in content/new-site/blog get notFound() below; true keeps Netlify able to render a post on demand.
-export const dynamicParams = true;
+// Only the posts in content/new-site/blog are built. Unknown slugs 404.
+export const dynamicParams = false;
+export const dynamic = "force-static";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPost((await params).slug);
