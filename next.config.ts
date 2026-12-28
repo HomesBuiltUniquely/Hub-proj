@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
     // Force Turbopack to use this project folder as root.
     root: process.cwd(),
   },
+  // The new site keeps photos/videos in public/assets. Keep them out of the server bundle.
+  outputFileTracingExcludes: {
+    "*": ["public/assets/**/*", "public/uploads/**/*"],
+  },
   images: {
     remotePatterns: [
       {

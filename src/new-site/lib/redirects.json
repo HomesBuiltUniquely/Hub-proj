@@ -1,0 +1,202 @@
+[
+ {
+  "source": "/Blog",
+  "destination": "/blog/",
+  "permanent": true
+ },
+ {
+  "source": "/Project",
+  "destination": "/projects/",
+  "permanent": true
+ },
+ {
+  "source": "/GetEstimate",
+  "destination": "/experience-centres/#book",
+  "permanent": true
+ },
+ {
+  "source": "/AboutUs",
+  "destination": "/about/",
+  "permanent": true
+ },
+ {
+  "source": "/Career",
+  "destination": "/careers/",
+  "permanent": true
+ },
+ {
+  "source": "/interior-design-franchise",
+  "destination": "/franchise/",
+  "permanent": true
+ },
+ {
+  "source": "/CustomerReviews",
+  "destination": "/customer-stories/",
+  "permanent": true
+ },
+ {
+  "source": "/Inspiration",
+  "destination": "/inspiration/",
+  "permanent": true
+ },
+ {
+  "source": "/Policy",
+  "destination": "/privacy/",
+  "permanent": true
+ },
+ {
+  "source": "/Contact",
+  "destination": "/experience-centres/",
+  "permanent": true
+ },
+ {
+  "source": "/ContactUs",
+  "destination": "/experience-centres/",
+  "permanent": true
+ },
+ {
+  "source": "/contact",
+  "destination": "/experience-centres/",
+  "permanent": true
+ },
+ {
+  "source": "/ModularKitchen",
+  "destination": "/rooms/modular-kitchen/",
+  "permanent": true
+ },
+ {
+  "source": "/Wardrobe",
+  "destination": "/rooms/wardrobe/",
+  "permanent": true
+ },
+ {
+  "source": "/Bedroom",
+  "destination": "/rooms/bedroom/",
+  "permanent": true
+ },
+ {
+  "source": "/LivingRoom",
+  "destination": "/rooms/living-room/",
+  "permanent": true
+ },
+ {
+  "source": "/KidsRoom",
+  "destination": "/rooms/kids-room/",
+  "permanent": true
+ },
+ {
+  "source": "/PoojaUnit",
+  "destination": "/rooms/pooja-unit/",
+  "permanent": true
+ },
+ {
+  "source": "/TvUnit",
+  "destination": "/rooms/tv-unit/",
+  "permanent": true
+ },
+ {
+  "source": "/FalseCeiling",
+  "destination": "/rooms/false-ceiling/",
+  "permanent": true
+ },
+ {
+  "source": "/StudyRoom",
+  "destination": "/rooms/study-room/",
+  "permanent": true
+ },
+ {
+  "source": "/DiningSpace",
+  "destination": "/rooms/dining/",
+  "permanent": true
+ },
+ {
+  "source": "/WallInterior",
+  "destination": "/rooms/wall-decor/",
+  "permanent": true
+ },
+ {
+  "source": "/Blog/Blog1",
+  "destination": "/blog/akhil-bhoo-aabharana-home-interior-bengaluru/",
+  "permanent": true
+ },
+ {
+  "source": "/Blog/Blog2",
+  "destination": "/blog/rijul-azizam-home-interior-bengaluru/",
+  "permanent": true
+ },
+ {
+  "source": "/Blog/Blog3",
+  "destination": "/blog/kitchen-design-trends-2026/",
+  "permanent": true
+ },
+ {
+  "source": "/Blog/Blog4",
+  "destination": "/blog/",
+  "permanent": true
+ },
+ {
+  "source": "/Blog/Blog5",
+  "destination": "/blog/",
+  "permanent": true
+ },
+ {
+  "source": "/Blog/Blog6",
+  "destination": "/blog/",
+  "permanent": true
+ },
+ {
+  "source": "/Blog/Blog7",
+  "destination": "/blog/",
+  "permanent": true
+ },
+ {
+  "source": "/Blog/Blog8",
+  "destination": "/blog/",
+  "permanent": true
+ },
+ {
+  "source": "/Blog/Blog9",
+  "destination": "/blog/",
+  "permanent": true
+ },
+ {
+  "source": "/Blog/Blog10",
+  "destination": "/blog/",
+  "permanent": true
+ },
+ {
+  "source": "/Blog/Blog11",
+  "destination": "/blog/l-shaped-vs-u-shaped-vs-island-kitchen/",
+  "permanent": true
+ },
+ {
+  "source": "/Blog/Blog12",
+  "destination": "/blog/",
+  "permanent": true
+ },
+ {
+  "source": "/Blog/Blog13",
+  "destination": "/blog/wardrobe-design-ideas-2026/",
+  "permanent": true
+ },
+ {
+  "source": "/Blog/Blog14",
+  "destination": "/blog/",
+  "permanent": true
+ },
+ {
+  "source": "/Blog/Blog15",
+  "destination": "/blog/",
+  "permanent": true
+ },
+ {
+  "source": "/Blog/Blog16",
+  "destination": "/blog/",
+  "permanent": true
+ },
+ {
+  "source": "/Blog/Blog17",
+  "destination": "/blog/",
+  "permanent": true
+ }
+]

@@ -1,0 +1,117 @@
+{
+  "films": [
+    {
+      "file": "/assets/v/hub-brand-film.mp4",
+      "poster": "/assets/v/hub-brand-film-poster.jpg",
+      "label": "Brand film",
+      "title": "Sensuous, distinct, thoughtful",
+      "line": "The HUB film, in full: 1 minute 28 seconds.",
+      "preview": "/assets/v/hub-brand-film-intro.mp4"
+    },
+    {
+      "file": "/assets/v/story-akhil.mp4",
+      "poster": "/assets/v/story-akhil.jpg",
+      "label": "Customer story",
+      "title": "Mr. Akhil's Bhoo Aabharana",
+      "line": "The owner walks through his home."
+    },
+    {
+      "file": "/assets/v/story-rijul.mp4",
+      "poster": "/assets/v/story-rijul.jpg",
+      "label": "Customer story",
+      "title": "Mr. and Mrs. Rijul's home",
+      "line": "The couple on how their home came together."
+    },
+    {
+      "file": "/assets/v/story-george.mp4",
+      "poster": "/assets/v/story-george.jpg",
+      "label": "Customer story",
+      "title": "Mr. George at Royal Tulip",
+      "line": "The owner on his home, a room at a time."
+    },
+    {
+      "file": "/assets/v/project-family-home.mp4",
+      "poster": "/assets/v/project-family-home.jpg",
+      "label": "Project home",
+      "title": "A full home, room by room",
+      "line": "Dining, bedroom, pooja unit and a white-and-oak kitchen."
+    },
+    {
+      "file": "/assets/v/project-real-home.mp4",
+      "poster": "/assets/v/project-real-home.jpg",
+      "label": "Project home",
+      "title": "Real home, real client",
+      "line": "Living room, kitchen and wardrobes, planned to the inch."
+    },
+    {
+      "file": "/assets/v/project-festive-kitchen.mp4",
+      "poster": "/assets/v/project-festive-kitchen.jpg",
+      "label": "Project home",
+      "title": "A kitchen dressed for the festival",
+      "line": "Sage-green cabinets and a counter full of marigolds."
+    },
+    {
+      "file": "/assets/v/project-sage-kitchen.mp4",
+      "poster": "/assets/v/project-sage-kitchen.jpg",
+      "label": "Project home",
+      "title": "Sage kitchen, blue wardrobe",
+      "line": "Tall storage, a patterned backsplash and an arched wardrobe."
+    },
+    {
+      "file": "/assets/v/project-colour-home.mp4",
+      "poster": "/assets/v/project-colour-home.jpg",
+      "label": "Project home",
+      "title": "Colour in every room",
+      "line": "A lilac sliding wardrobe, a study nook and a prayer wall."
+    },
+    {
+      "file": "/assets/v/project-soft-white-home.mp4",
+      "poster": "/assets/v/project-soft-white-home.jpg",
+      "label": "Project home",
+      "title": "A home in soft whites",
+      "line": "Mint kitchen, a marble TV wall and a glass-front crockery unit."
+    },
+    {
+      "file": "/assets/v/project-warm-wood.mp4",
+      "poster": "/assets/v/project-warm-wood.jpg",
+      "label": "Project home",
+      "title": "Warm wood, room by room",
+      "line": "Open partition shelves, a TV wall and a compact kitchen."
+    },
+    {
+      "file": "/assets/v/project-calm-apartment.mp4",
+      "poster": "/assets/v/project-calm-apartment.jpg",
+      "label": "Project home",
+      "title": "A calm family apartment",
+      "line": "A blue sofa, a sunburst mirror and a pooja corner."
+    },
+    {
+      "file": "/assets/v/project-mint-geometry.mp4",
+      "poster": "/assets/v/project-mint-geometry.jpg",
+      "label": "Project home",
+      "title": "Mint and geometry",
+      "line": "A dining counter, mint accents and patterned wardrobes."
+    },
+    {
+      "file": "/assets/v/project-details-villa.mp4",
+      "poster": "/assets/v/project-details-villa.jpg",
+      "label": "Project home",
+      "title": "Details that do the work",
+      "line": "Organised drawers, a lit TV wall and a pastel bedroom."
+    },
+    {
+      "file": "/assets/v/project-marble-villa.mp4",
+      "poster": "/assets/v/project-marble-villa.jpg",
+      "label": "Villa",
+      "title": "Inside a HUB villa",
+      "line": "Dining, marble walls and tall dark wardrobes."
+    },
+    {
+      "file": "/assets/v/project-home-tour.mp4",
+      "poster": "/assets/v/project-home-tour.jpg",
+      "label": "Home tour",
+      "title": "A home tour, in conversation",
+      "line": "A glass display unit, a study wall and a kids' room."
+    }
+  ]
+}

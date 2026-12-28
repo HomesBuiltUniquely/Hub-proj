@@ -1,0 +1,44 @@
+{
+  "note": "Indicative ranges, before 18% GST. Prices as of November 2026. Your final quote depends on measurements, scope and finishes. Minimum project value ₹4 lakh.",
+  "homes": [
+    { "home": "1BHK", "essential": "₹4–6 lakh", "premium": "₹6–8 lakh", "luxe": "₹8 lakh+" },
+    { "home": "2BHK", "essential": "₹4–7 lakh", "premium": "₹7–11 lakh", "luxe": "₹11–16 lakh+" },
+    { "home": "3BHK", "essential": "₹7–10 lakh", "premium": "₹10–16 lakh", "luxe": "₹16–28 lakh+" },
+    { "home": "4BHK and villas", "essential": "₹12–18 lakh", "premium": "₹18–30 lakh", "luxe": "₹30 lakh+" }
+  ],
+  "kitchen": { "essential": "₹1.8–3 lakh", "premium": "₹3–4.5 lakh", "luxe": "₹4.5–7 lakh+" },
+  "wardrobe": { "essential": "₹1,300–1,600", "premium": "₹1,600–2,000", "luxe": "₹2,000+" },
+  "scope": [
+    { "tier": "Essential", "covers": "Modular kitchen, wardrobes and basic storage in laminate finishes" },
+    { "tier": "Premium", "covers": "Full home: adds TV, pooja and study units, false ceiling, lighting and painting" },
+    { "tier": "Luxe", "covers": "Full home in acrylic, PU, veneer or lacquered glass, with premium hardware and accessories" }
+  ],
+  "payment": {
+    "lead": "You pay in five stages as the work moves, and only 10% is due at the last stage. Zero-cost EMI is available.",
+    "stages": [
+      { "when": "Booking", "share": "10%" },
+      { "when": "Site masking", "share": "10%" },
+      { "when": "Sending for production", "share": "40%" },
+      { "when": "Before dispatch from factory", "share": "30%" },
+      { "when": "Before shutter installation", "share": "10%" }
+    ]
+  },
+  "pages": {
+    "fullHome": {
+      "heading": "Full-home interior cost in Bengaluru",
+      "lead": "Full-home interiors in Bengaluru with HUB start at ₹4 lakh. Most 2BHK homes fall between ₹4 lakh and ₹16 lakh, and most 3BHK homes between ₹7 lakh and ₹28 lakh, depending on scope and finish."
+    },
+    "kitchen": {
+      "heading": "Modular kitchen price in Bengaluru",
+      "lead": "A HUB modular kitchen in Bengaluru typically costs ₹1.8 lakh to ₹7 lakh, depending on size, core material, shutter finish, countertop and accessories."
+    },
+    "wardrobe": {
+      "heading": "Wardrobe price in Bengaluru",
+      "lead": "HUB wardrobes in Bengaluru are priced from ₹1,300 per sq ft, depending on the board, shutter finish, door type and the organisers inside."
+    },
+    "cost": {
+      "heading": "Home interior cost in Bengaluru by home size",
+      "lead": "Home interiors in Bengaluru with HUB start at ₹4 lakh. Use the ranges below as a guide; a designer gives you an exact, item-by-item quote after measuring your home."
+    }
+  }
+}

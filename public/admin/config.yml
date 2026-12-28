@@ -1,0 +1,160 @@
+# Settings for the admin screen at /admin (Decap CMS).
+# It lets a non-developer write blog posts and change the offer pop-up. Every "Publish" saves the
+# change to the code repository, and the hosting then rebuilds the site by itself (about 3 minutes).
+
+backend:
+  name: git-gateway        # login through Netlify Identity; see README.md, "Admin screen: one-time setup"
+  branch: main
+
+site_url: https://hubinterior.com
+display_url: https://hubinterior.com
+logo_url: /assets/img/logo_red.png
+
+media_folder: public/uploads     # pictures uploaded in the admin screen are saved here
+public_folder: /uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: blog
+    label: Blog posts
+    label_singular: Blog post
+    folder: content/new-site/blog
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} ({{published}})"
+    sortable_fields: [published, title]
+    fields:
+      - { name: title, label: Title, widget: string, hint: "The headline readers see. Example: 2BHK Interior Cost in Bangalore (2027)" }
+      - { name: seoTitle, label: Google title, widget: string, required: false, hint: "Up to 60 characters. Leave empty to use the title." }
+      - { name: description, label: Google description, widget: text, hint: "125 to 155 characters. What the post answers, in one sentence." }
+      - { name: category, label: Category, widget: select, options: ["Cost guide", "Material guide", "Buying guide", "Home guide", "Kitchen guide", "Kitchen trends", "Wardrobe ideas", "Project story", "Design ideas"] }
+      - { name: readTime, label: Reading time, widget: string, required: false, hint: "Example: 5 min read" }
+      - { name: author, label: Author, widget: string, default: "the HUB Interior design team" }
+      - { name: published, label: Published on, widget: datetime, format: "YYYY-MM-DD", date_format: "DD MMM YYYY", time_format: false }
+      - { name: updated, label: Last updated on, widget: datetime, format: "YYYY-MM-DD", date_format: "DD MMM YYYY", time_format: false, required: false }
+      - { name: answer, label: Short answer, widget: text, hint: "40 to 60 words that fully answer the main question. Google and AI tools quote this." }
+      - { name: cover, label: Cover picture, widget: image, hint: "A real HUB photo, landscape, about 1600 px wide and under 400 KB." }
+      - { name: coverAlt, label: Cover picture description, widget: string, hint: "Say what the picture shows. Example: Walnut wardrobe with bronze glass shutters" }
+      - { name: excerpt, label: Card text, widget: text, required: false, hint: "One or two lines shown on the blog list. Leave empty to use the Google description." }
+      - { name: keyPointsTitle, label: Key points heading, widget: string, default: "Key points", required: false }
+      - { name: keyPoints, label: Key points, widget: list, required: false, field: { name: point, label: Point, widget: string } }
+      - { name: body, label: Article, widget: markdown, hint: "Use Heading 2 for each section, written as the question people ask." }
+      - { name: faqTitle, label: Questions heading, widget: string, default: "Questions", required: false }
+      - name: faqs
+        label: Questions and answers
+        widget: list
+        required: false
+        fields:
+          - { name: q, label: Question, widget: string }
+          - { name: a, label: Answer, widget: text }
+      - name: related
+        label: Related links
+        widget: list
+        required: false
+        fields:
+          - { name: label, label: Link text, widget: string }
+          - { name: href, label: Address, widget: string, hint: "Example: /rooms/modular-kitchen/" }
+
+  - name: settings
+    label: Site settings
+    files:
+      - name: offer
+        label: Offer pop-up
+        file: content/new-site/settings/offer.json
+        fields:
+          - { name: show, label: Show the pop-up, widget: boolean, default: true }
+          - { name: delay, label: "Opens after (milliseconds)", widget: number, value_type: int, default: 6000, hint: "6000 = 6 seconds" }
+          - { name: image, label: Picture, widget: image }
+          - { name: eyebrow, label: Small line on top, widget: string, hint: "Example: This Diwali" }
+          - { name: headline, label: Headline, widget: string }
+          - name: left
+            label: Left offer
+            widget: object
+            fields:
+              - { name: label, label: Small word, widget: string }
+              - { name: big, label: Big text, widget: string }
+              - { name: small, label: Word after, widget: string, required: false }
+          - name: right
+            label: Right offer
+            widget: object
+            fields:
+              - { name: label, label: Small line, widget: string }
+              - { name: big, label: Big text, widget: string }
+          - { name: terms, label: Terms line, widget: string, default: "*T&C apply" }
+          - { name: title, label: Form heading, widget: string }
+          - { name: note, label: Small print under the form, widget: string }
+
+      - name: prices
+        label: Prices and payment stages
+        file: content/new-site/settings/prices.json
+        fields:
+          - { name: note, label: Note under every price table, widget: text, hint: "Keep the month up to date. Example: Prices as of November 2026." }
+          - name: homes
+            label: Full-home prices
+            widget: list
+            fields:
+              - { name: home, label: Home size, widget: string }
+              - { name: essential, label: Essential, widget: string }
+              - { name: premium, label: Premium, widget: string }
+              - { name: luxe, label: Luxe, widget: string }
+          - name: kitchen
+            label: Modular kitchen price
+            widget: object
+            fields:
+              - { name: essential, label: Essential, widget: string }
+              - { name: premium, label: Premium, widget: string }
+              - { name: luxe, label: Luxe, widget: string }
+          - name: wardrobe
+            label: Wardrobe price per sq ft
+            widget: object
+            fields:
+              - { name: essential, label: Essential, widget: string }
+              - { name: premium, label: Premium, widget: string }
+              - { name: luxe, label: Luxe, widget: string }
+          - name: scope
+            label: What each tier covers
+            widget: list
+            fields:
+              - { name: tier, label: Tier, widget: string }
+              - { name: covers, label: What it covers, widget: string }
+          - name: payment
+            label: Payment stages
+            widget: object
+            fields:
+              - { name: lead, label: Line above the table, widget: text }
+              - name: stages
+                label: Stages
+                widget: list
+                fields:
+                  - { name: when, label: When, widget: string }
+                  - { name: share, label: Share, widget: string }
+          - name: pages
+            label: Heading and first line on each cost page
+            widget: object
+            fields:
+              - { name: fullHome, label: Full-home page, widget: object, fields: [{ name: heading, label: Heading, widget: string }, { name: lead, label: First line, widget: text }] }
+              - { name: kitchen, label: Modular kitchen page, widget: object, fields: [{ name: heading, label: Heading, widget: string }, { name: lead, label: First line, widget: text }] }
+              - { name: wardrobe, label: Wardrobe page, widget: object, fields: [{ name: heading, label: Heading, widget: string }, { name: lead, label: First line, widget: text }] }
+              - { name: cost, label: Cost page, widget: object, fields: [{ name: heading, label: Heading, widget: string }, { name: lead, label: First line, widget: text }] }
+
+      - name: films
+        label: "Films on the home page (HUB in motion)"
+        file: content/new-site/settings/films.json
+        fields:
+          - name: films
+            label: Films
+            label_singular: Film
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: label, label: Small label, widget: select, options: ["Brand film", "Customer story", "Project home", "Villa", "Home tour"] }
+              - { name: line, label: One line under the title, widget: string }
+              - { name: file, label: Video file, widget: file, hint: "An .mp4 under 50 MB. Larger films must be added by a developer." }
+              - { name: poster, label: Poster picture, widget: image, hint: "A still from the film, shown before it plays." }
+              - { name: preview, label: "Short preview (optional)", widget: file, required: false }
