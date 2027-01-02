@@ -1,10 +1,11 @@
 {
   "show": true,
+  "theme": "new-year",
   "delay": 3000,
   "every": 180000,
-  "image": "/assets/photos/offer-black-friday-kitchen-1600.webp",
+  "image": "/assets/photos/living-kitchen-open-plan-luxury-1600.webp",
   "until": "2027-01-10",
-  "eyebrow": "New Year Offer",
+  "eyebrow": "Happy New Year 2027",
   "headline": "Start the year with new interiors",
   "left": {
     "label": "Flat",
@@ -15,8 +16,9 @@
     "label": "",
     "big": ""
   },
-  "valid": "Valid till 10 January 2027",
+  "valid": "Offer valid till 10 January 2027",
   "terms": "*T&C apply",
   "title": "Fill your details to unlock the offer",
-  "note": "By submitting, you agree to our Privacy Policy and Terms & Conditions."
+  "note": "By submitting, you agree to our Privacy Policy and Terms & Conditions.",
+  "logo": "/assets/brand-new-year-2027.svg"
 }
