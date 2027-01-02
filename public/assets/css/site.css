@@ -10032,5 +10032,5 @@ h2.fh { font-size: 15px !important; font-weight: 700 !important; }
 .rail + .wrap .tbl { margin-top: 32px; }
 @media (min-width: 761px) { .unit { max-width: none; } }
 /* the walk from the street to the door is longer now */
-html:has(#walk) #walk.walk { height: 450vh; }
-@media (max-width: 759px) { html:has(#walk) #walk.walk { height: 450vh; height: 450lvh; } }
+html:has(#walk) #walk.walk { height: 510vh; }
+@media (max-width: 759px) { html:has(#walk) #walk.walk { height: 510vh; height: 510lvh; } }
