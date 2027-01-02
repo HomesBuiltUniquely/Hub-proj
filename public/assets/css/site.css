@@ -10030,3 +10030,4 @@ h2.fh { font-size: 15px !important; font-weight: 700 !important; }
 .intro .vline { display: none !important; }
 .card .job { display: block; margin-top: 14px; }
 .rail + .wrap .tbl { margin-top: 32px; }
+@media (min-width: 761px) { .unit { max-width: none; } }
