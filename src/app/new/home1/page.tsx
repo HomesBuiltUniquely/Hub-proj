@@ -30,10 +30,10 @@ export default function Page() {
       <JsonLd data={{"@context": "https://schema.org", "@type": "WebSite", "name": "HUB Interior", "url": "https://hubinterior.com/"}} />
       <JsonLd data={{"@context": "https://schema.org", "@type": "VideoObject", "name": "HUB Interior – Homes uniquely built", "description": "Brand film by HUB Interior, Bengaluru: why every home should be built around the people who live in it.", "thumbnailUrl": "https://hubinterior.com/assets/v/hub-uniquely-built-poster.jpg", "contentUrl": "https://hubinterior.com/assets/v/hub-uniquely-built-film.mp4", "duration": "PT1M12S", "uploadDate": "2026-11-04"}} />
       <div>
-  <link rel="preload" as="image" href="/assets/film/000.webp?v=4" media="(min-width:760px)" /><link rel="preload" as="image" href="/assets/film-m/000.webp?v=4" media="(max-width:759px)" /><main id="top">
+  <link rel="preload" as="image" href="/assets/film/000.webp?v=5" media="(min-width:760px)" /><link rel="preload" as="image" href="/assets/film-m/000.webp?v=5" media="(max-width:759px)" /><main id="top">
     <section className="walk" id="walk" aria-label="Step inside the HUB showroom">
       <div className="stage">
-        <picture><source media="(max-width:759px)" srcSet="/assets/film-m/000.webp?v=4" /><img className="film-first" src="/assets/film/000.webp?v=4" width={1920} height={1080} alt="" fetchPriority="high" decoding="async" /></picture>
+        <picture><source media="(max-width:759px)" srcSet="/assets/film-m/000.webp?v=5" /><img className="film-first" src="/assets/film/000.webp?v=5" width={1920} height={1080} alt="" fetchPriority="high" decoding="async" /></picture>
         <canvas id="film" aria-hidden="true" />
         <div className="top" /><div className="corner" id="corner" />
         <div className="leftfade" id="leftFade" />

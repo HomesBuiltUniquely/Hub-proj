@@ -4,7 +4,7 @@ import NewSiteFrame from "@/new-site/components/NewSiteFrame";
 import { getOffer } from "@/new-site/lib/settings";
 import { siteMetadata } from "@/new-site/lib/site";
 
-const ASSET_VERSION = "39";
+const ASSET_VERSION = "40";
 
 export const metadata: Metadata = siteMetadata;
 

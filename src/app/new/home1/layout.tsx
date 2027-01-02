@@ -1,6 +1,6 @@
 import Script from "next/script";
 
-const ASSET_VERSION = "39";
+const ASSET_VERSION = "40";
 
 export default function NewHomeLayout({ children }: { children: React.ReactNode }) {
   return (
