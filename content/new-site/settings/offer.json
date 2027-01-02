@@ -1,11 +1,11 @@
 {
-  "show": false,
+  "show": true,
   "delay": 3000,
   "every": 180000,
   "image": "/assets/photos/offer-black-friday-kitchen-1600.webp",
-  "until": "2026-12-31",
-  "eyebrow": "Black Friday Sale",
-  "headline": "Book your home interiors",
+  "until": "2027-01-10",
+  "eyebrow": "New Year Offer",
+  "headline": "Start the year with new interiors",
   "left": {
     "label": "Flat",
     "big": "25%",
@@ -15,7 +15,7 @@
     "label": "",
     "big": ""
   },
-  "valid": "Valid till 31 December 2026",
+  "valid": "Valid till 10 January 2027",
   "terms": "*T&C apply",
   "title": "Fill your details to unlock the offer",
   "note": "By submitting, you agree to our Privacy Policy and Terms & Conditions."
