@@ -3,7 +3,7 @@
  *
  * Sections in this file:
  *   1. Headings that rise word by word
- *   2. Hero film (scroll to walk through a home)
+ *   2. Walkthrough (scroll to walk through the showroom)
  *   3. Portfolio filter
  *   4. Process (the 34-day steps)
  *   5. Drag helper for the two carousels
@@ -51,235 +51,254 @@
     walkN(el);
     el.querySelectorAll(".w>span").forEach((s, i) => (s.style.transitionDelay = i * 70 + "ms"));
   });
-  /* ---------- 2. Hero film (scroll to walk through a home) ----------
-     The film is a set of still frames in assets/film/ (phones: assets/film-m/).
-     The first frame is a normal <img> in the HTML, so the page shows at once.
-     The other frames load quietly in the background after the page has loaded,
-     and the canvas draws the frame that matches the scroll position. */
-
-  const FILM_SECONDS = 13.5; // length of the walkthrough the chapter times below refer to
-  const CHAPTERS = [
-    {
-      at: 0,
-      number: "01",
-      label: "Arrive",
-      title: "The city slows down",
-      text: "Morning light, and a door that knows you are coming.",
-    },
-    {
-      at: 3.0,
-      number: "02",
-      label: "Step in",
-      title: "Everything goes quiet",
-      text: "The doors open. The noise stays outside.",
-    },
-    {
-      at: 5.9,
-      number: "03",
-      label: "Breathe",
-      title: "Stone, wood and something alive",
-      text: "Honed travertine, warm oak, and an olive tree at the heart of the room.",
-    },
-    {
-      at: 10.6,
-      number: "04",
-      label: "Live",
-      title: "Made for your evenings",
-      text: "A kitchen that opens into the sofa, the lamp and the people you come home to.",
-    },
-  ];
-
+  /* ---------- 2. Walkthrough (scroll to walk through the showroom) ----------
+     220 pictures from the original film in assets/film/ (phones: assets/film-m/).
+     How it stays smooth:
+       - The scroll position alone decides the picture. Nothing plays by itself.
+       - FILM.at says where on the scroll each picture sits, so the camera keeps one even speed.
+       - FILM.move holds the camera move between two pictures (scale, shift), so the picture also moves
+         a little between frames instead of jumping from one to the next.
+       - Pictures are decoded ahead of time around the current position, never while scrolling. */
+  const FILM = {"at":[0.0,0.0014,0.0028,0.0043,0.0057,0.0072,0.0086,0.0102,0.0118,0.014,0.0167,0.0203,0.0233,0.026,0.0284,0.031,0.0336,0.0364,0.0392,0.0423,0.0456,0.0494,0.0537,0.0576,0.0612,0.0648,0.0685,0.0723,0.0761,0.08,0.0838,0.0878,0.0918,0.096,0.1003,0.1048,0.1092,0.1136,0.1178,0.1219,0.126,0.1302,0.1344,0.1389,0.1437,0.1491,0.1537,0.1577,0.1611,0.1645,0.1677,0.1709,0.1741,0.1776,0.1813,0.1852,0.1894,0.1939,0.1987,0.2038,0.2092,0.2151,0.2212,0.2274,0.2338,0.2405,0.2482,0.2568,0.267,0.2759,0.2837,0.2901,0.2949,0.299,0.3027,0.3065,0.3102,0.3139,0.3176,0.3216,0.326,0.3311,0.3361,0.3406,0.3447,0.3486,0.3525,0.3555,0.3578,0.3595,0.3611,0.3626,0.3641,0.3655,0.3669,0.3683,0.3697,0.3713,0.3732,0.3758,0.3786,0.3816,0.3847,0.3877,0.3907,0.3937,0.3967,0.3997,0.4028,0.4058,0.4088,0.4118,0.4148,0.4179,0.4209,0.4239,0.4269,0.4299,0.4328,0.4353,0.4372,0.4389,0.4405,0.4421,0.4439,0.4455,0.447,0.4484,0.4498,0.4512,0.4526,0.4541,0.4555,0.4569,0.4583,0.4597,0.4612,0.4626,0.464,0.4654,0.467,0.4688,0.4711,0.4737,0.4778,0.4841,0.4934,0.5024,0.511,0.5192,0.5274,0.5357,0.5439,0.5524,0.5609,0.5694,0.5777,0.5861,0.5946,0.6029,0.6112,0.6194,0.6276,0.6357,0.6439,0.652,0.66,0.6689,0.679,0.691,0.701,0.7099,0.7177,0.7254,0.7328,0.7401,0.7473,0.7543,0.7612,0.7678,0.7741,0.78,0.7856,0.7912,0.7967,0.8022,0.8077,0.8131,0.8185,0.824,0.8306,0.8382,0.8477,0.8559,0.8631,0.8695,0.8757,0.882,0.8882,0.8944,0.9007,0.9067,0.9128,0.9188,0.925,0.9313,0.9377,0.9443,0.951,0.9577,0.9645,0.9713,0.9781,0.9843,0.9893,0.9923,0.9945,0.9962,0.998,1.0],"move":[[1.004,0.0004,-0.0017],[1.0037,0.0005,-0.0017],[1.0045,0.0007,-0.0019],[1.005,0.0008,-0.002],[1.0064,0.0012,-0.0026],[1.0062,0.0011,-0.0025],[1.0071,0.0013,-0.0027],[1.0071,0.0014,-0.0027],[1.0085,0.0014,-0.003],[1.0079,0.0015,-0.0033],[1.0271,0.0049,-0.0097],[1.0096,0.0015,-0.004],[1.0106,0.0019,-0.0041],[1.0108,0.0019,-0.0041],[1.0128,0.0023,-0.005],[1.0114,0.0019,-0.0047],[1.0128,0.0023,-0.0053],[1.0118,0.002,-0.0045],[1.0147,0.0031,-0.0061],[1.0152,0.0031,-0.0057],[1.0149,0.0027,-0.0057],[1.0226,0.0016,-0.0098],[1.0176,0.0032,-0.0065],[1.0145,0.0027,-0.0061],[1.0175,0.0037,-0.0061],[1.013,0.0018,-0.0053],[1.0166,0.0025,-0.0066],[1.012,0.0006,-0.006],[1.0208,0.0052,-0.0067],[1.0229,0.0056,-0.0055],[1.0127,-0.0002,-0.0064],[1.0135,0.0009,-0.006],[1.0127,-0.0008,-0.0057],[1.0152,0.0011,-0.0057],[1.0145,-0.0005,-0.0063],[1.0152,-0.0001,-0.0064],[1.0228,0.0044,-0.0051],[1.0141,-0.0002,-0.0059],[1.0164,0.0009,-0.0056],[1.0173,0.0012,-0.0055],[1.0175,0.0013,-0.0047],[1.0143,-0.0006,-0.0055],[1.0178,0.0017,-0.0049],[1.0172,0.0008,-0.0051],[1.0317,-0.0001,-0.0085],[1.0177,0.0018,-0.0049],[1.0152,0.0007,-0.0041],[1.0152,0.0007,-0.0037],[1.0144,0.0005,-0.0029],[1.0131,-0.0006,-0.003],[1.0153,0.0011,-0.0027],[1.0165,0.0013,-0.0024],[1.0176,0.0014,-0.0021],[1.0186,0.001,-0.0025],[1.0205,0.0013,-0.0023],[1.0224,0.0013,-0.0018],[1.0238,0.0007,-0.0015],[1.0259,0.0007,-0.0024],[1.0267,0.0004,-0.002],[1.0284,0.0001,-0.0019],[1.03,0.0001,-0.0028],[1.0312,-0.0004,-0.0025],[1.0309,-0.0011,-0.0022],[1.032,-0.0023,-0.0004],[1.0328,-0.0001,-0.0026],[1.0324,-0.0012,-0.0016],[1.0328,-0.0016,-0.0026],[1.0,0.0,0.0],[1.0397,-0.0013,-0.0027],[1.0379,-0.0024,-0.0018],[1.0367,-0.0061,-0.0016],[1,0,0],[1,0,0],[1,0,0],[1,0,0],[1,0,0],[1,0,0],[1,0,0],[1,0,0],[1,0,0],[1.0297,-0.0014,0.002],[1.0228,-0.0026,0.0008],[1.019,-0.0025,-0.0002],[1.0156,-0.0026,0.0002],[1.0136,-0.0032,-0.0002],[1.024,-0.0051,0.0003],[1.0126,-0.001,0.0006],[1.0081,-0.0019,-0.0004],[1.0071,-0.0021,0.0001],[1.0065,-0.0017,-0.0001],[1.0056,-0.0018,-0.0001],[1.005,-0.0015,-0.0001],[1.006,-0.0008,0.0004],[1.0049,-0.0007,0.0003],[1.0036,-0.0009,0.0002],[1.0031,-0.0005,0.0001],[1.0025,-0.0005,0.0003],[1.0016,-0.0001,0.0001],[1.0,0.0,0.0],[1.0,0.0,0.0],[1.0,0.0,0.0],[1.0,0.0,0.0],[1.0,0.0,0.0],[1.0,0.0,0.0],[1.0,0.0,0.0],[1.0,0.0,0.0],[1.0,0.0,0.0],[1.0,0.0,0.0],[1.0,0.0,0.0],[1.0,0.0,0.0],[1.0,0.0,0.0],[1.0,0.0,0.0],[1.0,0.0,0.0],[1.0,0.0,0.0],[1.0,0.0,0.0],[1.0,0.0,0.0],[1.0,0.0,0.0],[1.0,0.0,0.0],[1.0,0.0,0.0],[1.0068,0.0001,0.0004],[1.0069,0.0001,-0.0002],[1.0087,-0.0003,-0.0002],[1.0121,0.0008,-0.0002],[1.0045,-0.0009,-0.0001],[1.0078,-0.0004,-0.0],[0.9999,0.0001,-0.0006],[0.9992,-0.0,-0.0007],[1.0003,0.0002,-0.0006],[1.003,0.0003,-0.0004],[1.0011,0.0001,-0.0005],[1.0071,-0.0001,-0.0001],[1.0027,0.0003,-0.0003],[1.0054,0.0,-0.0002],[1.0052,-0.0002,-0.0003],[1.0044,-0.0001,-0.0],[1.0034,-0.0,-0.0003],[1.0021,0.0,-0.0003],[1.0014,-0.0005,-0.0003],[1.0013,0.0001,-0.0006],[1.0005,-0.0002,-0.0003],[1.0002,0.0,-0.0004],[1.0317,-0.0012,-0.0005],[1.0239,-0.0007,-0.0001],[1.0207,-0.0003,0.0004],[0.9967,-0.0112,-0.0006],[1.0047,-0.043,0.0015],[1.002,-0.0245,-0.0007],[1.0018,-0.0256,0.0001],[0.9987,-0.0255,-0.0006],[0.998,-0.0253,0.0011],[1.0005,-0.0254,-0.0006],[0.999,-0.0251,0.0002],[1.0016,-0.0261,-0.0006],[1.0026,-0.0272,0.0011],[1.0023,-0.0263,-0.0004],[1.0016,-0.0251,-0.0002],[1.0015,-0.0262,0.0007],[1.0002,-0.0255,-0.0005],[1.0006,-0.0246,-0.0001],[1.0009,-0.0251,-0.0003],[1.0025,-0.0259,0.0008],[1.0056,-0.0246,0.0005],[1.0044,-0.0236,0.0003],[1.004,-0.0247,-0.0001],[1.0044,-0.0241,0.0007],[1.0033,-0.0233,-0.0007],[1.0047,-0.0232,0.0004],[1.0015,-0.0255,-0.0003],[1.0072,-0.0536,0.0011],[1.0088,-0.0204,-0.0],[1.0087,-0.0206,0.0008],[1.0086,-0.0207,0.0004],[1.0086,-0.02,0.001],[1.0089,-0.0199,-0.0002],[1.0082,-0.02,0.0009],[1.009,-0.0194,0.0006],[1.0089,-0.0197,0.001],[1.009,-0.0199,0.0003],[1.008,-0.0183,0.0004],[1.0085,-0.0186,0.0009],[1.0008,-0.0138,-0.0001],[0.9999,-0.014,-0.0001],[0.9997,-0.0146,0.0],[1.0011,-0.0139,0.0005],[1.0009,-0.014,-0.0003],[1.0013,-0.0137,0.0001],[1.0009,-0.0135,0.0],[0.9993,-0.0147,0.0005],[1.0007,-0.0135,-0.0003],[1.0007,-0.0134,0.0001],[1.0008,-0.0139,-0.0003],[1.0049,-0.028,0.001],[1.0,-0.0142,-0.0005],[1.0013,-0.0149,-0.0003],[1.0066,-0.0193,-0.0005],[1.0055,-0.0192,0.0007],[1.0055,-0.0196,-0.0005],[1.004,-0.0168,0.0002],[1.0019,-0.0199,0.0],[1.0034,-0.0169,0.0004],[1.0033,-0.0159,-0.0002],[1.0009,-0.015,-0.0],[1.0047,-0.0173,0.0],[1.0035,-0.0155,0.0005],[0.9998,-0.0136,-0.0002],[1.0032,-0.0198,0.0001],[1.0049,-0.0189,0.0001],[1.0025,-0.016,0.0005],[1.0049,-0.0175,-0.0002],[1.0022,-0.0158,0.0002],[1.0069,-0.0172,0.0002],[1.0046,-0.0171,0.0008],[1.0058,-0.0165,0.0001],[1.0034,-0.0157,0.0001],[1.0113,-0.0014,-0.0],[1.0112,-0.0003,-0.0001],[1.0092,-0.0001,-0.0],[1.0116,-0.0,-0.0002],[1.0122,0.0001,-0.0]]};
   const walk = $("#walk");
   const canvas = $("#film");
   const context = canvas.getContext("2d", { alpha: false });
   const isPhone = innerWidth < 760;
-  const FRAME_FOLDER = isPhone ? "/assets/film-m/" : "/assets/film/"; // absolute, so it works at any page address
-  const FRAME_COUNT = isPhone ? 108 : 162;
-  // ?v=2: sharper upright phone frames (26 Nov 2026); the number makes phones fetch the new files
-  const frameUrl = (index) => FRAME_FOLDER + String(index).padStart(3, "0") + ".webp?v=2";
-
-  const frames = new Array(FRAME_COUNT); // Image objects
-  const ready = new Uint8Array(FRAME_COUNT); // 1 when that frame has loaded
-  let targetFrame = 0; // where the scroll says we should be
-  let currentFrame = 0; // eased position that is actually drawn
-  let drawnFrame = -1;
-
-  // Load order: every 12th frame first, then every 6th, 3rd, and finally all.
-  // The film is usable after the first pass and gets smoother as more arrive.
-  const loadQueue = [];
-  const queued = new Uint8Array(FRAME_COUNT);
-  for (const step of [12, 6, 3, 1]) {
-    for (let index = 0; index < FRAME_COUNT; index += step) {
-      if (!queued[index]) {
-        queued[index] = 1;
-        loadQueue.push(index);
-      }
-    }
-  }
-  let queuePosition = 0;
-  let loadingNow = 0;
-
-  function loadMoreFrames() {
-    while (loadingNow < 6 && queuePosition < loadQueue.length) {
-      const index = loadQueue[queuePosition++];
-      if (frames[index]) continue;
-      const image = new Image();
-      image.decoding = "async";
-      image.onload = () => {
-        ready[index] = 1;
-        loadingNow--;
-        if (Math.abs(index - currentFrame) < 8) {
-          drawnFrame = -1; // a closer frame arrived: redraw
-          requestTick();
-        }
-        loadMoreFrames();
-      };
-      image.onerror = () => {
-        loadingNow--;
-        loadMoreFrames();
-      };
-      image.src = frameUrl(index);
-      frames[index] = image;
-      loadingNow++;
-    }
-  }
-
-  // The nearest frame that has already loaded.
-  function nearestReadyFrame(index) {
-    for (let distance = 0; distance < FRAME_COUNT; distance++) {
-      if (ready[index - distance]) return frames[index - distance];
-      if (ready[index + distance]) return frames[index + distance];
-    }
-    return null;
-  }
-
-  function resizeCanvas() {
-    const density = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(canvas.clientWidth * density);
-    canvas.height = Math.round(canvas.clientHeight * density);
-    drawnFrame = -1;
-    requestTick();
-  }
-
-  // Draw a frame so it covers the canvas (like CSS object-fit: cover).
-  function drawFrame(index) {
-    const image = nearestReadyFrame(index);
-    if (!image) return;
-    const scale = Math.max(canvas.width / image.naturalWidth, canvas.height / image.naturalHeight);
-    const width = image.naturalWidth * scale;
-    const height = image.naturalHeight * scale;
-    context.drawImage(image, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
-    canvas.classList.add("on"); // fades the canvas in over the first-frame <img>
-  }
+  const COUNT = FILM.at.length;
+  const frameUrl = (i) => (isPhone ? "/assets/film-m/" : "/assets/film/") + String(i).padStart(3, "0") + ".webp?v=3";
 
   const heroText = $("#heroL");
   const leftFade = $("#leftFade");
   const corner = $("#corner");
-  const chapterBox = $("#unitBox");
-  const chapterSwap = $("#unitSwap");
-  const scrollHint = $("#hint");
-  const filmBar = $("#fBar");
-  const filmNumber = $("#fNum");
-  let chapterIndex = 0;
+  const secondText = $("#unitBox");
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const soft = (v) => v * v * (3 - 2 * v);
 
-  function showChapter(index) {
-    if (index === chapterIndex) return;
-    chapterIndex = index;
-    const chapter = CHAPTERS[index];
-    filmNumber.textContent = chapter.number;
-    chapterSwap.classList.add("out");
-    setTimeout(() => {
-      $("#uNum").textContent = chapter.number;
-      $("#uFloor").textContent = chapter.label;
-      $("#uName").textContent = chapter.title;
-      $("#uText").textContent = chapter.text;
-      chapterSwap.classList.remove("out");
-    }, 300);
+  /* --- loading: small files first as blobs, then decoded in a window around the current picture --- */
+  const files = new Array(COUNT); // downloaded picture files
+  const asked = new Uint8Array(COUNT);
+  const bitmaps = new Map(); // decoded pictures near the current one
+  const decoding = new Set();
+  const AHEAD = isPhone ? 18 : 12;
+  let loading = 0;
+  let here = 0; // picture index now
+
+  function nextToLoad() {
+    for (let i = 0; i < COUNT; i += 10) if (!asked[i]) return i; // a rough set first, so any position shows something
+    for (let d = 0; d < COUNT; d++) {
+      if (here + d < COUNT && !asked[here + d]) return here + d;
+      if (here - d >= 0 && !asked[here - d]) return here - d;
+    }
+    return -1;
   }
-
-  const clamp = (value) => Math.min(1, Math.max(0, value));
-
-  function readScroll() {
-    const box = walk.getBoundingClientRect();
-    const progress = clamp(-box.top / (box.height - innerHeight));
-    targetFrame = progress * (FRAME_COUNT - 1);
-  }
-
-  // One animation step. It runs only while the film is moving, then stops by itself.
-  let ticking = false;
-  function requestTick() {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(tick);
+  function load() {
+    while (loading < 8) {
+      const i = nextToLoad();
+      if (i < 0) return;
+      asked[i] = 1;
+      loading++;
+      fetch(frameUrl(i), { priority: "low" })
+        .then((r) => (r.ok ? r.blob() : Promise.reject()))
+        .then((b) => {
+          files[i] = b;
+          decodeAround();
+        })
+        .catch(() => {})
+        .then(() => {
+          loading--;
+          load();
+        });
     }
   }
-
-  function tick() {
-    // Phones play a little slower so each swipe shows its part of the film (the gate opening, then each room).
-    currentFrame += (targetFrame - currentFrame) * (isPhone ? 0.075 : 0.16);
-    if (Math.abs(targetFrame - currentFrame) < 0.05) currentFrame = targetFrame;
-
-    const frame = Math.round(currentFrame);
-    if (frame !== drawnFrame) {
-      drawFrame(frame);
-      drawnFrame = frame;
+  const decode =
+    "createImageBitmap" in window
+      ? (blob) => createImageBitmap(blob)
+      : (blob) => {
+          const img = new Image();
+          img.src = URL.createObjectURL(blob);
+          return img.decode().then(() => img);
+        };
+  function decodeAround() {
+    for (let d = 0; d <= AHEAD; d++) {
+      for (const i of d ? [here + d, here - d] : [here]) {
+        if (decoding.size >= 4) return;
+        if (i < 0 || i >= COUNT || !files[i] || bitmaps.has(i) || decoding.has(i)) continue;
+        decoding.add(i);
+        decode(files[i])
+          .then((bmp) => {
+            bitmaps.set(i, bmp);
+            if (Math.abs(i - here) < 12) {
+              dirty = true;
+              wake();
+            }
+          })
+          .catch(() => {})
+          .then(() => {
+            decoding.delete(i);
+            tidy();
+            decodeAround();
+          });
+      }
     }
-
-    const seconds = (currentFrame / (FRAME_COUNT - 1)) * FILM_SECONDS;
-    let chapter = 0;
-    CHAPTERS.forEach((item, index) => {
-      if (seconds >= item.at) chapter = index;
-    });
-    showChapter(chapter);
-
-    // The hero text fades out during the first 1.5 s; the chapter box fades in after it.
-    const heroOut = clamp(seconds / 1.5);
-    const heroEased = heroOut * heroOut * (3 - 2 * heroOut);
-    heroText.style.opacity = 1 - heroEased;
-    heroText.style.translate = -36 * heroEased + "px 0";
-    heroText.style.pointerEvents = heroEased > 0.5 ? "none" : "auto";
-    leftFade.style.opacity = 1 - heroEased;
-    corner.style.opacity = heroEased;
-
-    const boxIn = clamp((seconds - 1.2) / 0.6);
-    chapterBox.style.opacity = boxIn;
-    chapterBox.style.translate = "0 " + 14 * (1 - boxIn) + "px";
-    scrollHint.style.opacity = boxIn * Math.max(0, 1 - (seconds - 1.2) / 1.2);
-    filmBar.style.transform = "scaleX(" + currentFrame / (FRAME_COUNT - 1) + ")";
-
-    ticking = false;
-    if (currentFrame !== targetFrame) requestTick();
+    // the exact pictures are not here yet: use the nearest downloaded one meanwhile
+    if (!nearest(here, 6) && decoding.size < 4) {
+      for (let d = AHEAD + 1; d < COUNT; d++) {
+        const i = files[here - d] ? here - d : files[here + d] ? here + d : -1;
+        if (i < 0) continue;
+        if (!bitmaps.has(i) && !decoding.has(i)) {
+          decoding.add(i);
+          decode(files[i])
+            .then((bmp) => {
+              bitmaps.set(i, bmp);
+              dirty = true;
+              wake();
+            })
+            .catch(() => {})
+            .then(() => decoding.delete(i));
+        }
+        return;
+      }
+    }
+  }
+  function tidy() {
+    if (bitmaps.size <= AHEAD * 2 + 6) return;
+    const far = [...bitmaps.keys()].sort((a, b) => Math.abs(b - here) - Math.abs(a - here));
+    while (bitmaps.size > AHEAD * 2 + 6) {
+      const i = far.shift();
+      const bmp = bitmaps.get(i);
+      if (bmp.close) bmp.close();
+      bitmaps.delete(i);
+    }
+  }
+  function nearest(i, reach) {
+    for (let d = 0; d <= reach; d++) {
+      if (bitmaps.has(i - d)) return bitmaps.get(i - d);
+      if (bitmaps.has(i + d)) return bitmaps.get(i + d);
+    }
+    return null;
   }
 
-  // People who asked for less motion or less data get the still first frame only.
+  /* --- drawing --- */
+  let size = { w: 0, h: 0 };
+  let top = 0;
+  let length = 1;
+  function measure() {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    const density = Math.min(devicePixelRatio || 1, 2);
+    top = walk.getBoundingClientRect().top + scrollY;
+    length = Math.max(1, walk.offsetHeight - canvas.parentElement.offsetHeight);
+    // phones change the window height when the address bar hides: only touch the canvas when its size really changed
+    if (Math.round(w * density) === size.w && Math.round(h * density) === size.h) return;
+    size = { w: Math.round(w * density), h: Math.round(h * density) };
+    canvas.width = size.w;
+    canvas.height = size.h;
+    dirty = true;
+    wake();
+  }
+  const SPARE = 1.035; // the picture is a touch larger than the screen, so small camera moves never show an edge
+  function draw(position) {
+    let k = Math.min(Math.floor(position), COUNT - 2);
+    const f = position - k;
+    const move = FILM.move[k];
+    let part = f;
+    let index = k;
+    if (f >= 0.5) {
+      index = k + 1;
+      part = f - 1;
+    }
+    let image = bitmaps.get(index);
+    let scale = 1;
+    let x = 0;
+    let y = 0;
+    if (image) {
+      scale = Math.pow(move[0], part);
+      x = move[1] * part;
+      y = move[2] * part;
+    } else {
+      image = nearest(index, COUNT);
+      if (!image) return;
+    }
+    const iw = image.width || image.naturalWidth;
+    const ih = image.height || image.naturalHeight;
+    const s = Math.max(size.w / iw, size.h / ih) * SPARE * scale;
+    const unit = (ih * s) / scale;
+    context.drawImage(image, (size.w - iw * s) / 2 + x * unit, (size.h - ih * s) / 2 + y * unit, iw * s, ih * s);
+    if (!shown) {
+      shown = true;
+      canvas.classList.add("on");
+    }
+  }
+  let shown = false;
+
+  // scroll share (0 to 1) -> picture position
+  function pictureAt(p) {
+    const at = FILM.at;
+    let lo = 0;
+    let hi = COUNT - 1;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (at[mid] <= p) lo = mid;
+      else hi = mid;
+    }
+    return lo + clamp((p - at[lo]) / (at[hi] - at[lo] || 1));
+  }
+
+  /* --- one step per screen refresh, only while something changes --- */
+  let now = 0; // eased scroll share
+  let dirty = true;
+  let awake = false;
+  let last = 0;
+  function wake() {
+    if (awake) return;
+    awake = true;
+    last = 0;
+    requestAnimationFrame(tick);
+  }
+  // A finger already scrolls smoothly, so phones follow it closely; a mouse wheel jumps, so computers ease more.
+  const FOLLOW = matchMedia("(pointer: coarse)").matches ? 55 : 120; // milliseconds
+  function tick(time) {
+    const wanted = clamp((scrollY - top) / length);
+    const dt = last ? Math.min(time - last, 50) : 16;
+    last = time;
+    const before = now;
+    now += (wanted - now) * (1 - Math.exp(-dt / FOLLOW));
+    if (Math.abs(wanted - now) < 0.00015) now = wanted;
+    if (now !== before || dirty) {
+      dirty = false;
+      const position = pictureAt(now);
+      const index = Math.round(position);
+      if (index !== here) {
+        here = index;
+        decodeAround();
+      }
+      draw(position);
+      // Two headings only: the first on the street, the second once the doors are open.
+      const out = soft(clamp(now / 0.13));
+      heroText.style.opacity = 1 - out;
+      heroText.style.transform = "translate3d(0," + -20 * out + "px,0)";
+      heroText.style.visibility = out === 1 ? "hidden" : "visible";
+      leftFade.style.opacity = 1 - out;
+      const second = soft(clamp((now - 0.44) / 0.05)) * (1 - soft(clamp((now - 0.66) / 0.06)));
+      secondText.style.opacity = second;
+      secondText.style.transform = "translate3d(0," + 16 * (1 - second) + "px,0)";
+      corner.style.opacity = second;
+    }
+    if (now !== wanted || dirty) requestAnimationFrame(tick);
+    else awake = false;
+  }
+
+  // People who asked for less motion or less data get the still first picture only.
   const saveData = navigator.connection && navigator.connection.saveData;
   if (reduceMotion || saveData) {
     walk.style.height = "100vh";
-    walk.querySelectorAll(".walk-stop").forEach((stop) => stop.remove());
   } else {
-    addEventListener(
-      "scroll",
-      () => {
-        readScroll();
-        requestTick();
-      },
-      { passive: true },
-    );
-    addEventListener("resize", resizeCanvas);
-    resizeCanvas();
-    // Start fetching frames only after the page has finished loading and the browser is idle,
-    // or straight away if the visitor starts to scroll.
-    let framesStarted = false;
-    function startFrames() {
-      if (framesStarted) return;
-      framesStarted = true;
-      loadMoreFrames();
-    }
-    addEventListener("scroll", startFrames, { once: true, passive: true });
-    addEventListener("load", () => {
-      if ("requestIdleCallback" in window) requestIdleCallback(startFrames, { timeout: 2500 });
-      else setTimeout(startFrames, 1200);
-    });
+    addEventListener("scroll", wake, { passive: true });
+    addEventListener("resize", measure);
+    addEventListener("load", measure);
+    measure();
+    load();
+    wake();
   }
 
   /* ---------- 3. Portfolio filter ---------- */

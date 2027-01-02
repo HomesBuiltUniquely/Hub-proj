@@ -62,7 +62,7 @@ export default function Page() {
           <div className="f line"><label htmlFor="fPin">Property pincode (Bengaluru)</label><input id="fPin" name="pincode" required inputMode="numeric" maxLength={6} autoComplete="postal-code" /></div>
           <div className="f line full"><label htmlFor="fBudget">Budget for your home interiors</label><select id="fBudget" name="budget" required><option value="">Choose</option><option>₹4 - 6 Lakhs</option><option>₹6 - 8 Lakhs</option><option>₹8 - 10 Lakhs</option><option>₹10+ Lakhs</option></select></div>
         </div><p className="form-status" role="status" /><div className="form-foot"><button className="btn btn-gold" type="submit">Submit <i /></button><span className="small">By submitting, you agree to our privacy policy.</span></div></div>
-      <div id="thanks" className="form-thanks" hidden style={{display: 'grid', gap: 14}}><span className="eyebrow" style={{color: 'var(--gold-l)'}}>Request received</span><h3 className="display" style={{margin: 0}}>Thank <em style={{color: 'var(--gold-l)'}}>you</em></h3><p className="lead" style={{color: 'rgba(243,236,226,.72)'}}>A HUB designer will call you shortly.</p></div></form></section>
+      <div id="thanks" className="form-thanks" hidden style={{display: 'grid', gap: 14}}><h3 className="display" style={{margin: 0}}>Thank <em style={{color: 'var(--gold-l)'}}>you</em></h3><p className="lead" style={{color: 'rgba(243,236,226,.72)'}}>A HUB designer will call you shortly.</p></div></form></section>
   <div className="wrap"><p className="small" style={{padding: '28px 0'}}>Reviewed by the HUB Interior design team · Last updated 3 November 2026 · *34-day delivery from design sign-off; T&amp;C apply.</p></div>
 </main>
     </>

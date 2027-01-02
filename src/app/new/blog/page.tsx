@@ -53,7 +53,7 @@ export default function BlogIndex() {
                   <div className="im">
                     <img src={small} sizes="(max-width:760px) 100vw, 33vw" {...size} alt={post.coverAlt} loading="lazy" decoding="async" />
                   </div>
-                  <span className="eyebrow">{post.cardLabel}</span>
+
                   <h3>{post.title}</h3>
                   <p>{post.excerpt}</p>
                 </a>

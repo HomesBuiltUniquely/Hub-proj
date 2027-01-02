@@ -38,7 +38,7 @@ export default function Page() {
     </section>
     <div className="wrap" style={{paddingTop: 64}}><div className="body"><aside /><div className="prose"><p className="answer-lead">Renova by HUB is the home renovation service of HUB Interior. We renovate existing Bengaluru (Bangalore) homes: kitchens, wardrobes, ceilings, walls, flooring, bathrooms and full-home makeovers. Every renovation is planned <strong>in 3D</strong>, priced in a clear quote and carried out by <strong>our own team</strong>.</p><ul className="factstrip"><li><b>34 days*</b><span>Delivery</span></li><li><b>15 years</b><span>Warranty</span></li><li><b>Zero-cost</b><span>EMI</span></li><li><b>3</b><span>Experience centres</span></li></ul></div></div></div>
     <section className="rv-brand"><div className="wrap rv-brand-in">
-        <div className="rv-brand-txt"><span className="eyebrow">Renova by HUB</span><h2 className="h2">Your home, <em>renewed</em></h2>
+        <div className="rv-brand-txt"><h2 className="h2">Your home, <em>renewed</em></h2>
           <p className="lead">Not every home needs to start from an empty shell. Renova takes the home you already live in and renews the parts that no longer work, with the same design team, factory-made modules and warranty as a new HUB Interior home.</p></div>
         <figure className="rv-brand-img"><img src="/assets/photos/renova-by-hub-signage-1600.webp" srcSet="/assets/photos/renova-by-hub-signage-800.webp 800w, /assets/photos/renova-by-hub-signage-1600.webp 1600w" sizes="(max-width:760px) 100vw, 50vw" width={1600} height={1200} alt="Renova by HUB sign in cream on a dark brown board" loading="lazy" decoding="async" /></figure>
       </div></section>
@@ -58,7 +58,7 @@ export default function Page() {
           <div className="f line"><label htmlFor="fPin">Property pincode (Bengaluru)</label><input id="fPin" name="pincode" required inputMode="numeric" maxLength={6} autoComplete="postal-code" /></div>
           <div className="f line full"><label htmlFor="fBudget">Budget for your home interiors</label><select id="fBudget" name="budget" required><option value="">Choose</option><option>₹4 - 6 Lakhs</option><option>₹6 - 8 Lakhs</option><option>₹8 - 10 Lakhs</option><option>₹10+ Lakhs</option></select></div>
         </div><p className="form-status" role="status" /><div className="form-foot"><button className="btn btn-gold" type="submit">Submit <i /></button><span className="small">By submitting, you agree to our privacy policy.</span></div></div>
-      <div id="thanks" className="form-thanks" hidden style={{display: 'grid', gap: 14}}><span className="eyebrow" style={{color: 'var(--gold-l)'}}>Request received</span><h3 className="display" style={{margin: 0}}>Thank <em style={{color: 'var(--gold-l)'}}>you</em></h3><p className="lead" style={{color: 'rgba(243,236,226,.72)'}}>A HUB designer will call you shortly.</p></div></form></section>
+      <div id="thanks" className="form-thanks" hidden style={{display: 'grid', gap: 14}}><h3 className="display" style={{margin: 0}}>Thank <em style={{color: 'var(--gold-l)'}}>you</em></h3><p className="lead" style={{color: 'rgba(243,236,226,.72)'}}>A HUB designer will call you shortly.</p></div></form></section>
 </main>
     </>
   );

@@ -9940,3 +9940,93 @@ html.pager body {
   .hpop-card.dv.dv-ny .hpop-f input:not([type="radio"]), .hpop-card.dv.dv-ny .dv-ph span { height: 42px; }
   .hpop-card.dv.dv-ny .hpop-f .btn { height: 46px; }
 }
+
+/* ---------- Smooth natural scrolling everywhere (2 Jan 2027) ----------
+   The page moves only with the finger, wheel or trackpad: no snapping to sections. */
+html,
+html:has(#walk),
+html:has(.lp),
+html.snap-pages {
+  scroll-snap-type: none !important;
+}
+.walk-stop { display: none !important; }
+
+/* Walkthrough: full-screen stage that never changes size when the phone's address bar hides */
+html:has(#walk) .walk { height: 400vh; }
+.stage { height: 100vh; }
+.stage canvas { transform: translateZ(0); }
+@media (max-width: 759px) {
+  html:has(#walk) .walk { height: 400vh; height: 400lvh; }
+  .stage { height: 100vh; height: 100lvh; }
+}
+/* Two headings, plain white, easy to read */
+.hero-l { gap: 20px; }
+.hero-l h1 {
+  margin: 0;
+  font: 500 clamp(18px, 1.5vw, 22px)/1.35 var(--ui);
+  letter-spacing: 0;
+  text-transform: none;
+  color: #fff;
+}
+.hero-l .btn {
+  margin-top: 8px;
+  background: #fff;
+  border-color: #fff;
+  color: #1a1310;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.hero-l .btn:hover { background: #f1f2f6; border-color: #fff; }
+.unit { opacity: 0; will-change: opacity, transform; }
+.unit h2 { color: #fff; font: 700 clamp(30px, 3.4vw, 48px)/1.1 var(--ui); letter-spacing: -0.02em; }
+.stage .corner {
+  opacity: 0;
+  background: linear-gradient(0deg, rgba(14, 10, 8, 0.72) 0%, rgba(14, 10, 8, 0.4) 22%, rgba(14, 10, 8, 0) 46%);
+}
+@media (max-width: 760px) {
+  .hero-l { bottom: calc(44px + 100lvh - 100svh); }
+  .unit { bottom: calc(56px + 100lvh - 100svh); }
+}
+/* job titles and similar facts: quiet grey, no gold capitals */
+.job { font: 500 14px/1.4 var(--ui); color: #6b5d52; }
+
+/* ---------- Calmer type: no gold capital labels, no dashes (2 Jan 2027) ---------- */
+#places button::before { display: none !important; }
+.btn {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  font-size: 15px;
+  font-weight: 600;
+}
+.btn > i { display: none !important; }
+@media (max-width: 759px) {
+  /* re-blurring the picture behind the menu bar on every frame is the heaviest thing a phone does while scrolling */
+  .nav { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(38, 28, 23, 0.86) !important; }
+}
+/* sections are as tall as their content again (they were padded to a full screen for snapping) */
+html:has(#walk) :is(#why, #films, #visit > .reel, #visit > form),
+html:has(#walk) main > section.wrap,
+html:has(#walk) main > section.chapter {
+  min-height: 0 !important;
+}
+.f label, .f .lbl, .f legend, h2.fh, .keyfacts > b, main th, .t .price, .pt .day {
+  color: inherit !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  font-family: var(--ui) !important;
+  font-size: 14px !important;
+}
+.f label, .f .lbl, .f legend { opacity: 0.78; font-weight: 500 !important; }
+h2.fh { font-size: 15px !important; font-weight: 700 !important; }
+.keyfacts > b { font-size: 18px !important; font-weight: 700 !important; }
+.pt .day { font-size: 13px !important; }
+/* numbered section lines ("01 At a glance") and card numbers are gone; the heading says it */
+.chap-head, .tn { display: none !important; }
+.crumbs { letter-spacing: 0 !important; text-transform: none !important; font-size: 13px !important; font-weight: 500 !important; }
+.crumbs span { font-size: 0; }
+.crumbs span::after { content: "›"; font-size: 14px; color: currentColor; }
+.intro .vline { display: none !important; }
+.card .job { display: block; margin-top: 14px; }
+.rail + .wrap .tbl { margin-top: 32px; }
