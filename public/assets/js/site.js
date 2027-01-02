@@ -21,10 +21,21 @@ window.HUB_PINS = HUB_PINS;
 
   /* ---------- 1. Settings ---------- */
 
-  // Where lead forms are sent. "/" works with Netlify Forms.
-  // To send leads to the CRM instead, put the CRM's HTTPS address here
-  // and add that address to "connect-src" in the _headers file.
-  const LEAD_ENDPOINT = "/api/lead/";
+  // LEAD CONNECTION. Full guide: src/new-site/CONNECT-LEADS.md
+  // false = preview: forms only go to /api/lead (written to the server log, NOT to the CRM) and no OTP is sent.
+  // true  = live: forms use the same server routes as the original website (MSG91 OTP, CRM and email),
+  //         then open the same thank-you page, where the Google Ads conversion is counted.
+  const LEADS_LIVE = false;
+  const ROUTES = {
+    preview: "/api/lead/",
+    lead: "/api/contact",
+    franchise: "/api/franchise-contact",
+    otpSend: "/api/send-msg91-otp",
+    otpResend: "/api/resend-msg91-otp",
+    otpVerify: "/api/verify-msg91-otp",
+  };
+  const THANK_YOU = { lead: "/Form-Submit-Thank-You", franchise: "/thank-you-franchisee" };
+  const OTP_DIGITS = 4; // length of the MSG91 code (the original website's forms use 4)
 
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hasMouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -349,7 +360,7 @@ window.HUB_PINS = HUB_PINS;
 
 
   // ---------- Mobile number check by OTP (27 Nov 2026) ----------
-  // Before a lead is sent, a 6-digit code goes to the visitor's mobile by SMS (MSG91, see lib/otp.ts).
+  // Before a lead is sent, a code goes to the visitor's mobile by SMS (MSG91, the original website's routes).
   // A small panel opens over the form to type it; the right code returns a signed pass that the form
   // sends with the lead. If OTP is not set up on the server, forms go ahead as before.
   // verifyPhone(form, phone) resolves to the pass, "" when OTP is off, or null when the visitor stops.
@@ -359,10 +370,13 @@ window.HUB_PINS = HUB_PINS;
       r.json().catch(() => ({ ok: false })),
     );
 
-  // OTP is off on /new until the server has /api/otp/send/ and /api/otp/verify/. Set this to true then.
-  const OTP_ON = false;
+  // The original routes answer { success, message }; the panel below reads { ok, error, pass }.
+  const otpCall = (url, body, failed) =>
+    postJson(url, body).then((res) => ({ ok: !!res.success, error: res.message || failed, pass: res.success ? "verified" : "" }));
+  const otpSend = (phone, again) => otpCall(again ? ROUTES.otpResend : ROUTES.otpSend, { phone }, "We could not send the code. Please try again.");
+  const otpVerify = (phone, otp) => otpCall(ROUTES.otpVerify, { phone, otp }, "That code is not right. Please try again.");
   function verifyPhone(form, rawPhone) {
-    if (!OTP_ON) return Promise.resolve("");
+    if (!LEADS_LIVE) return Promise.resolve("");
     const phone = String(rawPhone || "")
       .replace(/[\s\-()]/g, "")
       .replace(/^(?:\+?91|0)(?=\d{10}$)/, "");
@@ -370,7 +384,7 @@ window.HUB_PINS = HUB_PINS;
     return new Promise((resolve) => {
       const status = $(".form-status", form) || $(".calc-err", form) || $(".lp-err", form);
       const say = (t) => status && (status.textContent = t);
-      postJson("/api/otp/send/", { phone })
+      otpSend(phone)
         .then((res) => {
           if (res.off) return resolve("");
           if (!res.ok) {
@@ -395,8 +409,8 @@ window.HUB_PINS = HUB_PINS;
         const shown = `+91 ${phone.slice(0, 5)} ${phone.slice(5)}`;
         box.innerHTML = `<div class="otp-card">
             <p class="otp-t">Verify your mobile number</p>
-            <p class="otp-s">Enter the 6-digit code we sent to <b></b>. <button type="button" class="otp-change">Change number</button></p>
-            <input class="otp-in" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="6-digit code" placeholder="••••••">
+            <p class="otp-s">Enter the ${OTP_DIGITS}-digit code we sent to <b></b>. <button type="button" class="otp-change">Change number</button></p>
+            <input class="otp-in" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="${OTP_DIGITS}" aria-label="${OTP_DIGITS}-digit code" placeholder="${"•".repeat(OTP_DIGITS)}">
             <p class="otp-err" role="alert"></p>
             <button type="button" class="btn btn-red otp-go" disabled>Verify and book <i></i></button>
             <button type="button" class="otp-again" disabled>Resend code in 30 s</button>
@@ -433,11 +447,11 @@ window.HUB_PINS = HUB_PINS;
 
         const check = () => {
           const otp = input.value.replace(/\D/g, "");
-          if (otp.length !== 6) return;
+          if (otp.length !== OTP_DIGITS) return;
           go.disabled = true;
           go.firstChild.textContent = "Checking… ";
           err.textContent = "";
-          postJson("/api/otp/verify/", { phone, otp })
+          otpVerify(phone, otp)
             .then((res) => {
               if (res.ok && res.pass) {
                 verified = { phone, pass: res.pass, until: Date.now() + 25 * 60 * 1000 };
@@ -457,9 +471,9 @@ window.HUB_PINS = HUB_PINS;
             });
         };
         input.addEventListener("input", () => {
-          input.value = input.value.replace(/\D/g, "").slice(0, 6);
-          go.disabled = input.value.length !== 6;
-          if (input.value.length === 6) check();
+          input.value = input.value.replace(/\D/g, "").slice(0, OTP_DIGITS);
+          go.disabled = input.value.length !== OTP_DIGITS;
+          if (input.value.length === OTP_DIGITS) check();
         });
         input.addEventListener("keydown", (e) => {
           if (e.key === "Enter") {
@@ -476,7 +490,7 @@ window.HUB_PINS = HUB_PINS;
         again.addEventListener("click", () => {
           again.disabled = true;
           err.textContent = "";
-          postJson("/api/otp/send/", { phone, again: true }).then((res) => {
+          otpSend(phone, true).then((res) => {
             again.textContent = res.ok ? "New code sent" : "Could not resend. Try again soon.";
             setTimeout(() => {
               again.textContent = "Resend code";
@@ -509,6 +523,65 @@ window.HUB_PINS = HUB_PINS;
     });
   }
 
+  // Sends the lead's fields to the server. Used by every form here and by calculator.js (window.HUB.postLead).
+  // Resolves to true, or to an error text for the visitor. Rejects when there is no connection.
+  async function postLead(data) {
+    const get = (name) => String(data.get(name) || "").trim();
+    if (!LEADS_LIVE) {
+      const res = await fetch(ROUTES.preview, { method: "POST", body: new URLSearchParams(data) });
+      if (res.ok) return true;
+      const answer = await res.json().catch(() => ({}));
+      if (res.status === 422) return answer.error || "Please check your details.";
+      throw new Error("Server answered " + res.status);
+    }
+    const franchise = get("form-name") === "franchise";
+    const phone = get("phone").replace(/[\s\-()]/g, "").replace(/^(?:\+?91|0)(?=\d{10}$)/, "");
+    const checked = !!data.get("otp-pass");
+    const lead = franchise
+      ? { name: get("name"), email: get("email"), phone, state: get("state"), city: get("city"), franchiseType: get("model") }
+      : {
+          name: get("name"),
+          email: get("email"),
+          phone,
+          pincode: get("pincode"),
+          budget: get("budget"),
+          city: [get("home"), get("centre")].filter(Boolean).join(", "), // the original forms send the "interior setup" in this field
+          whatsappConsent: get("whatsapp") === "yes",
+          pageUrl: location.href,
+          verificationStatus: checked ? "VERIFIED" : "UNVERIFIED",
+          otpSuccess: checked,
+          ...(get("form-name") === "calculator" ? { bhkType: get("home"), material: get("message") } : {}),
+        };
+    const res = await fetch(franchise ? ROUTES.franchise : ROUTES.lead, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(lead),
+      keepalive: true,
+    });
+    const answer = await res.json().catch(() => ({}));
+    if (res.status === 400) return answer.message || "Please check your details.";
+    // Like the original website: any other answer counts as sent. (/api/contact sends to the CRM first and
+    // answers 500 when only the email copy failed, so asking the visitor to retry would make a second lead.)
+    return true;
+  }
+
+  // Live only: opens the original thank-you page, which counts the Google Ads conversion once.
+  function thankYou(data) {
+    if (!LEADS_LIVE) return;
+    const franchise = data.get("form-name") === "franchise";
+    try {
+      sessionStorage.setItem("formSubmitted", "true");
+      sessionStorage.removeItem("hubThankYouAdsConversionSent");
+      const phone = String(data.get("phone") || "").replace(/\D/g, "").slice(-10);
+      Object.entries({ userName: data.get("name"), userEmail: data.get("email"), userPhone: phone && "+91" + phone, userPincode: data.get("pincode"), userBudget: data.get("budget") }).forEach(
+        ([key, value]) => value && sessionStorage.setItem(key, value),
+      );
+    } catch (e) {
+      /* private mode: the page still opens */
+    }
+    setTimeout(() => location.assign(franchise ? THANK_YOU.franchise : THANK_YOU.lead), 1400);
+  }
+
   // Sends one lead form. Shared with popup.js through window.HUB.sendLead.
   async function sendLead(form) {
     const status = $(".form-status", form);
@@ -538,13 +611,14 @@ window.HUB_PINS = HUB_PINS;
     if (pass) data.set("otp-pass", pass);
     showStatus("Sending…");
     try {
-      const response = await fetch(LEAD_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(data).toString(),
-      });
-      if (!response.ok) throw new Error("Server answered " + response.status);
+      const answer = await postLead(data);
+      if (answer !== true) {
+        showStatus(answer);
+        if (submit) submit.disabled = false;
+        return false;
+      }
       showStatus("");
+      thankYou(data);
       return true;
     } catch (error) {
       showStatus("Sorry, that did not go through. Please try again or call +91 88988 92223.");
@@ -694,7 +768,7 @@ window.HUB_PINS = HUB_PINS;
     body.stop(now + 0.12);
   }
 
-  window.HUB = Object.assign(window.HUB || {}, { sendLead, success, tick, press, verifyPhone });
+  window.HUB = Object.assign(window.HUB || {}, { sendLead, postLead, success, tick, press, verifyPhone });
 
   /* ---------- 8. Gold cursor (desktop mouse only) ---------- */
 

@@ -250,12 +250,11 @@
     if (pass) body.set("otp-pass", pass);
     next.innerHTML = "Calculating…";
     try {
-      const res = await fetch("/api/lead/", { method: "POST", body });
-      if (res.status === 422) {
-        const j = await res.json().catch(() => ({}));
+      const answer = await window.HUB.postLead(body); // site.js, see CONNECT-LEADS.md
+      if (answer !== true) {
         next.disabled = false;
         next.innerHTML = "See my estimate <i></i>";
-        return (err.textContent = j.error || "Please check your details.");
+        return (err.textContent = answer);
       }
     } catch (_) {
       /* network trouble: still show the estimate */
