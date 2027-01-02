@@ -89,9 +89,10 @@
           <p class="dv-h">${OFFER.headline}</p>
           ${deal}
           ${OFFER.valid ? `<p class="dv-valid">${OFFER.valid}</p>` : ""}
-          ${OFFER.theme === "new-year" ? `<button class="dv-go" type="button">Claim 25% off</button>`.replace("25%", left.big || "the offer") : ""}
+          ${OFFER.theme === "new-year" ? `<p class="dv-tc">${OFFER.terms}</p>` : ""}
         </div>
         <div class="dv-img"><img src="${root + OFFER.image}" alt="" loading="lazy"><small>${OFFER.terms}</small></div>
+        ${OFFER.theme === "new-year" ? `<button class="dv-go" type="button">Claim 25% off</button>`.replace("25%", left.big || "the offer") : ""}
       </div>`}
       <form class="hpop-f" novalidate>
         <h2 id="popT">${expired ? "Book your free consultation" : OFFER.title}</h2>
