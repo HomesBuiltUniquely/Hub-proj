@@ -38,3 +38,23 @@ export type Prices = {
 export function getPrices(): Prices {
   return readJson<Prices>("prices.json", {} as Prices);
 }
+
+// ---------- cost calculator (interior-cost-calculator page) ----------
+export type Calculator = {
+  note: string;
+  minimumLakh: number;
+  spread: number;
+  largeFactor: number;
+  homes: { id: string; label: string; small: string; large: string; factor: number; rooms: Record<string, number>; img?: string; line?: string }[];
+  rooms: { id: string; label: string; covers: string; max: number; img?: string }[];
+  packages: { id: string; label: string; line: string; points: string[]; prices: Record<string, number> }[];
+  kitchen?: { note: string; layouts: CalcChoice[]; sizes: CalcChoice[]; units: CalcPic[] };
+  wardrobe?: { note: string; types: CalcChoice[]; heights: { id: string; label: string; factor: number }[] };
+  others?: CalcPic[];
+  materials?: { note: string; boards: CalcChoice[]; finishes: (CalcPic & { pack: string })[] };
+};
+export type CalcPic = { id: string; label: string; img?: string; line?: string; points?: string[] };
+export type CalcChoice = { id: string; label: string; line: string; factor: number; img?: string; points?: string[] };
+export function getCalculator(): Calculator {
+  return readJson<Calculator>("calculator.json", { note: "", minimumLakh: 4, spread: 1.2, largeFactor: 1, homes: [], rooms: [], packages: [] });
+}

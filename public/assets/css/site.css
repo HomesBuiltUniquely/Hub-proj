@@ -2370,7 +2370,8 @@ footer .big {
   border-top: 1px solid var(--brown-line);
   text-align: left;
 }
-.foot-cols h4 {
+.foot-cols h4,
+.foot-cols .fh {
   margin: 0 0 16px;
   font: 600 10px/1 var(--ui);
   letter-spacing: 0.28em;
@@ -4381,7 +4382,7 @@ html {
     font-size: 32px;
   }
 }
-/* Diwali / offer pop-up: banner on top, form below (Manrope only) */
+/* Offer pop-up: banner on top, form below (Manrope only) */
 .hpop-card.dv {
   display: block;
   width: min(460px, 100%);
@@ -4670,7 +4671,7 @@ footer .big {
 .tiles + .mosaic {
   margin-top: 40px;
 }
-/* Diwali offer pop-up v2: red offer band (live text) + photo + form */
+/* Offer pop-up v2: red offer band (live text) + photo + form */
 .hpop-card.dv {
   width: min(820px, 100%);
   display: grid;
@@ -4875,7 +4876,7 @@ footer .big {
 .form-h em {
   color: var(--gold-l);
 }
-/* Diwali band: clean centred alignment */
+/* Offer band: clean centred alignment */
 .dv-top {
   display: flex !important;
   flex-direction: column;
@@ -5325,16 +5326,16 @@ footer .big {
 .chero-img {
   border-radius: 36px;
 }
-/* Diwali band in HUB brand red #B80000 */
+/* Offer band in black (8 Dec 2026); the Submit button stays HUB red */
 .dv-ban {
-  background: #b80000 !important;
+  background: #111111 !important;
 }
 .dv-top {
-  background: #b80000 !important;
+  background: #111111 !important;
   border-bottom-color: rgba(199, 168, 115, 0.75) !important;
 }
 .dv-mid i {
-  background: #b80000 !important;
+  background: #111111 !important;
 }
 .hpop-f .btn-red,
 .dv .btn-red {
@@ -5708,4 +5709,4085 @@ img[style*="height"] {
 }
 .lb video {
   background: #000;
+}
+
+/* ---------- Phone layout, 25 Nov 2026 ---------- */
+/* Film cards: no film-number line, and at most two lines of description. */
+.ftxt p {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* Arrows moved below a carousel by site.js (section 5b) sit in this row. */
+.mctl {
+  position: relative;
+  z-index: 2; /* above the blurred film background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+.mctl .fctrl {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+@media (max-width: 759px) {
+  /* Numbers row: all five on screen as a grid, no sideways swipe. */
+  .nums {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  .num,
+  .num:first-child,
+  .num:last-child {
+    padding: 24px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .num:nth-child(odd) {
+    padding-right: 16px;
+    border-right: 1px solid var(--line);
+  }
+  .num:nth-child(even) {
+    padding-left: 20px;
+  }
+  .num:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    border-right: 0;
+  }
+  .num:last-child,
+  .num:nth-last-child(2):nth-child(odd) {
+    border-bottom: 0;
+  }
+  .num b {
+    font-size: 40px;
+  }
+  .num span {
+    max-width: none;
+  }
+  /* Film cards: a little less text on a phone. */
+  .ftxt h3 {
+    font-size: 28px;
+  }
+}
+
+/* ---------- Phone: home page moves one section per swipe (25 Nov 2026) ---------- */
+/* Each home section starts on a screen of its own; one swipe brings the next one.
+   Sections taller than the screen scroll inside before the next one snaps in. */
+@media (max-width: 759px) {
+  html:has(#walk) {
+    scroll-snap-type: y mandatory;
+  }
+  html:has(#walk) main > section,
+  html:has(#walk) #visit > .reel,
+  html:has(#walk) #visit > form {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  html:has(#walk) #visit {
+    scroll-snap-align: none;
+  }
+  html:has(#walk) footer {
+    scroll-snap-align: end;
+  }
+  /* Short sections fill the screen, with their content centred. */
+  html:has(#walk) #ads {
+    height: 100svh;
+  }
+  html:has(#walk) #why,
+  html:has(#walk) #films,
+  html:has(#walk) main > section.wrap,
+  html:has(#walk) main > section.chapter,
+  html:has(#walk) #visit > .reel,
+  html:has(#walk) #visit > form {
+    min-height: 100svh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  /* Tall sections: start below the floating menu bar (64px) and drop spare space
+     so each one fits, or nearly fits, one screen. */
+  html:has(#walk) main > section.chapter,
+  html:has(#walk) #films {
+    padding-top: 80px;
+    padding-bottom: 12px;
+  }
+  html:has(#walk) .mctl {
+    margin-top: 12px;
+  }
+  /* "Where" and the questions section set their top spacing on the element itself. */
+  html:has(#walk) #where,
+  html:has(#walk) section[aria-labelledby="fH"] {
+    padding-top: 80px !important;
+  }
+  html:has(#walk) main > section.chapter .chap-head {
+    display: none; /* the small "01 Portfolio" row; the heading says the same */
+  }
+  html:has(#walk) .t3 {
+    height: min(374px, 40svh);
+  }
+  html:has(#walk) .intro .vline {
+    display: none;
+  }
+  html:has(#walk) .intro {
+    padding-top: 84px;
+    padding-bottom: 8px;
+  }
+  html:has(#walk) .num,
+  html:has(#walk) .num:first-child,
+  html:has(#walk) .num:last-child {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  html:has(#walk) .num b {
+    font-size: 34px;
+  }
+}
+
+/* ---------- Map: directions icon on the centre photo (25 Nov 2026) ---------- */
+/* The photo sits in .pimg; a frosted round icon in its bottom-right corner opens directions. */
+.map .peek {
+  border-radius: 20px !important;
+}
+.map .peek .pimg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.map .peek .pimg::after {
+  /* soft shade in the corner so the icon always reads */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 100% 100%, rgba(20, 14, 11, 0.55) 0%, rgba(20, 14, 11, 0) 46%);
+  pointer-events: none;
+}
+.map .pdir {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: 0 8px 24px rgba(20, 14, 11, 0.35);
+  pointer-events: auto;
+  transition: transform 0.35s var(--out), background 0.35s, color 0.35s;
+}
+.map .pdir svg {
+  transition: transform 0.45s var(--out);
+}
+.map .pdir-ring {
+  /* a slow ring that grows out of the button: "tap me" */
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1.5px solid var(--gold-l, #d8bf8a);
+  animation: pdirPulse 2.4s var(--out, ease-out) infinite;
+  pointer-events: none;
+}
+@keyframes pdirPulse {
+  0% { transform: scale(1); opacity: 0.9; }
+  70% { transform: scale(1.7); opacity: 0; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+.map .pdir:hover,
+.map .pdir:focus-visible {
+  transform: scale(1.08);
+  background: #fff;
+  color: var(--brown, #2a1e18);
+}
+.map .pdir:hover svg,
+.map .pdir:focus-visible svg {
+  transform: translate(2px, -2px);
+}
+.map .pdir:active {
+  transform: scale(0.94);
+}
+@media (prefers-reduced-motion: reduce) {
+  .map .pdir-ring { animation: none; opacity: 0; }
+}
+
+/* ---------- Cost calculator (interior-cost-calculator page, 25 Nov 2026) ---------- */
+.calc-sec {
+  padding-block: 0 72px; /* the breadcrumb row already clears the menu bar */
+}
+.calc-sec .crumbs {
+  margin-bottom: 22px;
+}
+.calc-sec .calc-head {
+  display: grid;
+  gap: 14px;
+  max-width: 720px;
+  margin-bottom: 32px;
+}
+.calc-sec .calc-head h1 {
+  margin: 0;
+}
+.calc {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: clamp(20px, 3.4vw, 44px);
+  box-shadow: 0 30px 80px rgba(42, 30, 24, 0.08);
+  max-width: 980px;
+}
+.calc fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.calc-steps {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.calc-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 2px solid var(--line);
+  color: var(--muted);
+  font: 600 12px/1 var(--ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: border-color 0.4s, color 0.4s;
+}
+.calc-steps li.on,
+.calc-steps li.done {
+  border-color: var(--gold);
+  color: var(--ink);
+}
+.calc-dot {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.calc-steps li.done .calc-dot {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #fff;
+}
+.calc-q {
+  font: 400 clamp(26px, 3vw, 36px)/1.15 var(--serif);
+  margin: 0 0 6px;
+  padding: 0;
+  color: var(--ink);
+}
+.calc-hint {
+  margin: 0 0 22px;
+  color: var(--body);
+  font: 400 15px/1.5 var(--ui);
+}
+/* step 1 */
+.calc-homes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.calc-home {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+  background: #fff;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.calc-home.on {
+  border-color: var(--gold);
+  box-shadow: 0 10px 30px rgba(156, 122, 69, 0.16);
+}
+.calc-home > b {
+  font: 600 17px/1.2 var(--ui);
+}
+.calc-sizes {
+  display: grid;
+  gap: 8px;
+}
+.calc-sizes label,
+.calc-pack {
+  position: relative;
+  cursor: pointer;
+}
+.calc-sizes input,
+.calc-pack input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.calc-sizes span {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  font: 600 14px/1.2 var(--ui);
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+.calc-sizes small {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--muted);
+}
+.calc-sizes input:checked + span {
+  background: var(--brown);
+  border-color: var(--brown);
+  color: #f3ece2;
+}
+.calc-sizes input:checked + span small {
+  color: rgba(243, 236, 226, 0.7);
+}
+.calc-sizes input:focus-visible + span,
+.calc-pack input:focus-visible + .calc-pk {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+/* step 2 */
+.calc-rooms {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+.calc-rooms li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  transition: border-color 0.3s;
+}
+.calc-rooms li.on {
+  border-color: var(--gold);
+}
+.calc-rl {
+  display: grid;
+  gap: 2px;
+}
+.calc-rl b {
+  font: 600 15px/1.2 var(--ui);
+}
+.calc-rl small {
+  font: 400 12.5px/1.3 var(--ui);
+  color: var(--muted);
+}
+.calc-count {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.calc-count button {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font: 500 18px/1 var(--ui);
+  color: var(--ink);
+  cursor: pointer;
+}
+.calc-count button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.calc-count output {
+  min-width: 24px;
+  text-align: center;
+  font: 700 16px/1 var(--ui);
+  font-variant-numeric: tabular-nums;
+}
+/* step 3 */
+.calc-packs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.calc-pk {
+  display: grid;
+  gap: 8px;
+  height: 100%;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font: 400 14px/1.45 var(--ui);
+  color: var(--body);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.calc-pk b {
+  font: 400 24px/1.1 var(--serif);
+  color: var(--ink);
+}
+.calc-pk ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+.calc-pack input:checked + .calc-pk {
+  border-color: var(--gold);
+  box-shadow: 0 10px 30px rgba(156, 122, 69, 0.18);
+}
+/* step 4 */
+.calc-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+.calc-f {
+  display: grid;
+  gap: 6px;
+  font: 600 11px/1 var(--ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.calc-f input {
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 0 14px;
+  font: 500 16px/1 var(--ui);
+  color: var(--ink);
+  background: #fff;
+}
+.calc-f input:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+.calc-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 14px/1.3 var(--ui);
+  color: var(--body);
+  align-self: end;
+  min-height: 48px;
+}
+.calc-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brown);
+}
+.calc-err {
+  color: var(--red);
+  font: 600 14px/1.4 var(--ui);
+  margin: 12px 0 0;
+  min-height: 1em;
+}
+.calc-small {
+  font: 400 12.5px/1.4 var(--ui);
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+/* nav */
+.calc-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+.calc-back {
+  background: none;
+  border: 0;
+  font: 600 12px/1 var(--ui);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--body);
+  cursor: pointer;
+  padding: 14px 4px;
+}
+.calc-next {
+  margin-left: auto;
+}
+.calc-next:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+/* result */
+.calc-result {
+  display: grid;
+  gap: 14px;
+}
+.calc-eyebrow {
+  margin: 0;
+  font: 600 12px/1 var(--ui);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.calc-big {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  font: 800 clamp(40px, 6vw, 64px)/1 var(--ui);
+  letter-spacing: -0.02em;
+  color: var(--red);
+}
+.calc-to {
+  font: 400 18px/1 var(--ui);
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.calc-for {
+  margin: 0;
+  font: 500 15px/1.4 var(--ui);
+  color: var(--body);
+}
+.calc-break {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 15px/1.4 var(--ui);
+}
+.calc-break caption {
+  text-align: left;
+  font: 600 11px/1 var(--ui);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-bottom: 8px;
+}
+.calc-break th,
+.calc-break td {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-weight: 500;
+}
+.calc-break td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.calc-compare {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.calc-cp {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font: 500 13px/1.2 var(--ui);
+  color: var(--body);
+  cursor: pointer;
+}
+.calc-cp b {
+  font: 700 15px/1.2 var(--ui);
+  color: var(--ink);
+}
+.calc-cp.on {
+  border-color: var(--brown);
+  background: var(--brown);
+  color: rgba(243, 236, 226, 0.75);
+}
+.calc-cp.on b {
+  color: #f3ece2;
+}
+.calc-note {
+  margin: 0;
+  font: 400 13px/1.5 var(--ui);
+  color: var(--muted);
+}
+.calc-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+@media (max-width: 900px) {
+  .calc-homes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .calc-packs {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .calc-sec {
+    padding-block: 0 48px;
+  }
+  .calc {
+    border-radius: 22px;
+  }
+  .calc-steps .calc-sl {
+    display: none;
+  }
+  .calc-steps li.on .calc-sl {
+    display: inline;
+  }
+  .calc-steps {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+  }
+  .calc-steps li {
+    flex: 1;
+  }
+  .calc-homes {
+    gap: 8px;
+  }
+  .calc-home {
+    padding: 12px;
+  }
+  .calc-rooms,
+  .calc-fields {
+    grid-template-columns: 1fr;
+  }
+  .calc-compare {
+    grid-template-columns: 1fr;
+  }
+  .calc-nav {
+    position: sticky;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(251, 248, 243, 0), var(--card) 30%);
+    padding: 16px 0 calc(8px + env(safe-area-inset-bottom, 0px));
+    margin-top: 12px;
+  }
+}
+
+/* ---------- Landing page: book free consultation (25 Nov 2026) ---------- */
+.lp-eyebrow {
+  margin: 0 0 14px;
+  font: 600 12px/1 var(--ui);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.lp-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  color: #f3ece2;
+  overflow: hidden;
+  background: var(--brown);
+}
+.lp-bg,
+.lp-bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lp-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(26, 19, 16, 0.86) 0%, rgba(26, 19, 16, 0.62) 46%, rgba(26, 19, 16, 0.28) 100%);
+}
+.lp-hero-in {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+  padding-block: 120px 72px;
+}
+.lp-hero .lp-eyebrow {
+  color: var(--gold-l);
+}
+.lp-hero h1 {
+  margin: 0;
+  font: 400 clamp(40px, 5.4vw, 72px)/1.04 var(--serif);
+  letter-spacing: -0.01em;
+}
+.lp-hero h1 em {
+  color: var(--gold-l);
+}
+.lp-sub {
+  margin: 20px 0 28px;
+  max-width: 520px;
+  font: 400 18px/1.6 var(--ui);
+  color: rgba(243, 236, 226, 0.86);
+}
+.lp-proof {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font: 600 12px/1.2 var(--ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(243, 236, 226, 0.8);
+}
+.lp-proof li::before {
+  content: "✓";
+  color: var(--gold-l);
+  margin-right: 8px;
+}
+.lp-jump {
+  display: none;
+}
+.lp-form {
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 26px;
+  padding: clamp(22px, 3vw, 36px);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.35);
+  scroll-margin-top: 90px;
+}
+.lp-fields {
+  display: grid;
+  gap: 14px;
+}
+.lp-fh {
+  margin: 0 0 4px;
+  font: 400 28px/1.15 var(--serif);
+  color: var(--ink);
+}
+.lp-f {
+  display: grid;
+  gap: 6px;
+  font: 600 11px/1 var(--ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.lp-f input,
+.lp-f select {
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 0 14px;
+  font: 500 16px/1 var(--ui);
+  color: var(--ink);
+  background: #fff;
+  width: 100%;
+}
+.lp-meet {
+  border: 0;
+  margin: 2px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.lp-meet legend {
+  font: 600 11px/1 var(--ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.lp-meet label {
+  position: relative;
+  cursor: pointer;
+}
+.lp-meet input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+}
+.lp-meet span {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  font: 600 14px/1 var(--ui);
+  transition: background 0.3s, color 0.3s;
+}
+.lp-meet input:checked + span {
+  background: var(--brown);
+  border-color: var(--brown);
+  color: #f3ece2;
+}
+.lp-meet input:focus-visible + span {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.lp-submit {
+  width: 100%;
+  justify-content: center;
+  margin-top: 4px;
+}
+.lp-small {
+  margin: 0;
+  font: 400 12.5px/1.45 var(--ui);
+  color: var(--muted);
+}
+.lp-thanks {
+  display: grid;
+  gap: 10px;
+}
+.lp-sec {
+  padding-block: 112px;
+}
+.lp-sec .h2 {
+  margin: 0 0 40px;
+}
+.lp-get {
+  list-style: none;
+  margin: 0 0 40px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.lp-get li {
+  display: grid;
+  gap: 8px;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.lp-get span {
+  font: 200 40px/1 var(--ui);
+  color: var(--red);
+}
+.lp-get b {
+  font: 600 18px/1.25 var(--ui);
+}
+.lp-get p {
+  margin: 0;
+  color: var(--body);
+  font: 400 15px/1.5 var(--ui);
+}
+.lp-get-img {
+  width: 100%;
+  border-radius: 24px;
+  aspect-ratio: 21/9;
+  object-fit: cover;
+}
+.lp-dark {
+  background: var(--brown);
+  color: #f3ece2;
+}
+.lp-dark .h2 {
+  color: #f3ece2;
+}
+.lp-dark .lp-eyebrow {
+  color: var(--gold-l);
+}
+.lp-films {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.lp-films figure {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+.lp-films video {
+  width: 100%;
+  aspect-ratio: 9/16;
+  object-fit: cover;
+  border-radius: 20px;
+  background: #000;
+}
+.lp-films figcaption {
+  display: grid;
+  gap: 4px;
+  font: 400 14px/1.4 var(--ui);
+  color: rgba(243, 236, 226, 0.7);
+}
+.lp-films figcaption b {
+  font: 600 16px/1.3 var(--ui);
+  color: #f3ece2;
+}
+.lp-nums {
+  list-style: none;
+  margin: 0 0 36px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+.lp-nums li {
+  padding: 24px 20px 24px 0;
+  display: grid;
+  gap: 8px;
+}
+.lp-nums b {
+  font: 200 52px/1 var(--ui);
+}
+.lp-nums small {
+  font-size: 0.4em;
+  font-weight: 700;
+  color: var(--gold);
+  vertical-align: super;
+}
+.lp-nums span {
+  font: 500 13px/1.4 var(--ui);
+  color: var(--body);
+}
+.lp-brands {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 28px;
+  padding: 20px 0 36px;
+}
+.lp-brands img {
+  height: 30px;
+  width: auto;
+}
+.lp-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.lp-photos img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: 18px;
+}
+.lp-faq {
+  display: grid;
+  border-top: 1px solid var(--line);
+  margin-bottom: 36px;
+}
+.lp-faq details {
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0;
+}
+.lp-faq summary {
+  cursor: pointer;
+  list-style: none;
+  font: 400 22px/1.3 var(--serif);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.lp-faq summary::after {
+  content: "+";
+  color: var(--gold);
+  font-family: var(--ui);
+}
+.lp-faq details[open] summary::after {
+  content: "−";
+}
+.lp-faq p {
+  margin: 12px 0 0;
+  color: var(--body);
+  font: 400 16px/1.6 var(--ui);
+}
+.lp-final {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.lp-sticky {
+  display: none;
+}
+@media (max-width: 900px) {
+  .lp-hero-in {
+    grid-template-columns: 1fr;
+  }
+  .lp-get,
+  .lp-films {
+    grid-template-columns: 1fr;
+  }
+  .lp-nums {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 759px) {
+  /* phone: offer on the first screen, the form on the next */
+  .lp-hero {
+    display: block;
+    min-height: 0;
+  }
+  .lp-bg {
+    height: 100svh;
+  }
+  .lp-hero-in {
+    padding-block: 0;
+    gap: 0;
+  }
+  .lp-copy {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 96px 0 calc(40px + env(safe-area-inset-bottom, 0px));
+  }
+  .lp-jump {
+    display: inline-flex;
+    align-self: flex-start;
+  }
+  .lp-sub {
+    font-size: 16px;
+    margin: 16px 0 22px;
+  }
+  .lp-form {
+    margin: 0 calc(var(--side) * -1);
+    border-radius: 26px 26px 0 0;
+    min-height: 100svh;
+    padding: 88px var(--side) 40px;
+  }
+  .lp-sec {
+    padding-block: 88px 56px;
+  }
+  .lp-sec .h2 {
+    margin-bottom: 28px;
+  }
+  .lp-films {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 72%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0 calc(var(--side) * -1);
+    padding: 0 var(--side);
+    scrollbar-width: none;
+  }
+  .lp-films figure {
+    scroll-snap-align: start;
+  }
+  .lp-get-img {
+    aspect-ratio: 4/3;
+  }
+  .lp-photos {
+    grid-template-columns: repeat(3, 70%);
+    overflow-x: auto;
+    margin: 0 calc(var(--side) * -1);
+    padding: 0 var(--side);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .lp-photos img {
+    scroll-snap-align: start;
+  }
+  .lp-brands img {
+    height: 22px;
+  }
+  .lp-sticky {
+    display: inline-flex;
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+    justify-content: center;
+    box-shadow: 0 14px 40px rgba(26, 19, 16, 0.35);
+    transition: opacity 0.35s, transform 0.35s var(--out);
+  }
+  .lp-sticky.off {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+  }
+  /* one section per screen while scrolling */
+  html:has(.lp) {
+    scroll-snap-type: y proximity;
+  }
+  .lp-copy,
+  .lp-form,
+  .lp-sec {
+    scroll-snap-align: start;
+  }
+}
+
+/* ---------- Header button: "Book free consultation" (25 Nov 2026) ---------- */
+.nav .inq .inq-s {
+  display: none;
+}
+@media (max-width: 759px) {
+  .nav .inq .inq-l {
+    display: none;
+  }
+  .nav .inq .inq-s {
+    display: inline;
+  }
+  .nav .inq {
+    padding: 0 11px;
+    gap: 0;
+    font-size: 9px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  /* the menu keeps its icon; the word "Menu" gives way to the booking button */
+  .nav .menu-btn {
+    font-size: 0;
+    letter-spacing: 0;
+  }
+  .nav .inq svg {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .calc-big {
+    font-size: 34px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+  .calc-to {
+    font-size: 16px;
+  }
+}
+@media (min-width: 760px) {
+  /* room for "Book free consultation" on one line */
+  .nav {
+    width: min(600px, calc(100vw - 32px));
+  }
+  .nav .inq {
+    white-space: nowrap;
+    letter-spacing: 0.16em;
+  }
+}
+@media (max-width: 759px) {
+  /* the map photo is small on a phone: a smaller directions icon */
+  .map .pdir {
+    width: 34px;
+    height: 34px;
+    right: 8px;
+    bottom: 8px;
+  }
+  .map .pdir svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+/* ---------- Landing page v2: interior hero + free 3D design (25 Nov 2026) ---------- */
+.lp-bg img {
+  object-position: 50% 55%;
+}
+.lp-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+.lp-cta .lp-jump {
+  display: inline-flex;
+}
+.lp-3d-link {
+  font: 600 13px/1 var(--ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f3ece2;
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold-l);
+  padding-bottom: 6px;
+}
+.lp-3d-link::before {
+  content: "3D";
+  display: inline-block;
+  margin-right: 10px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: var(--gold-l);
+  color: var(--brown);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+/* the 3D promotion */
+.lp-3d {
+  position: relative;
+  padding-block: 112px;
+  background: radial-gradient(120% 80% at 80% 0%, #3a2a20 0%, var(--brown) 55%, #140e0b 100%);
+  color: #f3ece2;
+  overflow: hidden;
+  scroll-margin-top: 0;
+}
+.lp-3d-head {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 48px;
+}
+.lp-badge {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 186, 128, 0.5);
+  background: rgba(214, 186, 128, 0.12);
+  font: 700 11px/1 var(--ui);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-l);
+}
+.lp-3d-h {
+  margin: 0;
+  font: 400 clamp(40px, 5.6vw, 76px)/1.04 var(--serif);
+  letter-spacing: -0.01em;
+}
+.lp-3d-h em {
+  color: var(--gold-l);
+}
+.lp-3d-sub {
+  margin: 18px auto 0;
+  max-width: 560px;
+  font: 400 18px/1.6 var(--ui);
+  color: rgba(243, 236, 226, 0.8);
+}
+.lp-3d-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.lp-styles {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.lp-styles legend,
+.lp-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font: 600 12px/1 var(--ui);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(243, 236, 226, 0.75);
+}
+.lp-styles legend span,
+.lp-step span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.lp-style {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  cursor: pointer;
+}
+.lp-style:first-of-type {
+  grid-column: 1 / -1;
+}
+.lp-style input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+}
+.lp-style-img {
+  position: relative;
+  display: block;
+  border-radius: 18px;
+  overflow: hidden;
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color 0.3s, transform 0.5s var(--out);
+}
+.lp-style-img img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  transition: transform 0.8s var(--out);
+}
+.lp-style:first-of-type .lp-style-img img {
+  aspect-ratio: 16/8;
+}
+.lp-style:hover .lp-style-img img {
+  transform: scale(1.04);
+}
+.lp-style-img em {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(20, 14, 11, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font: 600 10px/1 var(--ui);
+  font-style: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f3ece2;
+}
+.lp-style input:checked + .lp-style-img {
+  outline-color: var(--gold-l);
+}
+.lp-style input:checked + .lp-style-img::after {
+  content: "✓";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gold-l);
+  color: var(--brown);
+  font: 700 14px/1 var(--ui);
+}
+.lp-style input:focus-visible + .lp-style-img {
+  outline-color: #fff;
+}
+.lp-style b {
+  margin-top: 6px;
+  font: 600 16px/1.2 var(--ui);
+}
+.lp-style small {
+  font: 400 13px/1.4 var(--ui);
+  color: rgba(243, 236, 226, 0.65);
+}
+.lp-3d-form {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 26px;
+  padding: clamp(22px, 2.6vw, 32px);
+}
+.plan-body {
+  display: grid;
+  gap: 14px;
+}
+.lp-3d-form .lp-step {
+  margin: 6px 0 0;
+}
+.lp-drop {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 26px 18px;
+  border-radius: 18px;
+  border: 1.5px dashed rgba(214, 186, 128, 0.6);
+  background: rgba(214, 186, 128, 0.06);
+  text-align: center;
+  cursor: pointer;
+  color: var(--gold-l);
+  transition: background 0.3s, border-color 0.3s;
+}
+.lp-drop:hover,
+.lp-drop.over {
+  background: rgba(214, 186, 128, 0.14);
+  border-color: var(--gold-l);
+}
+.lp-drop.has {
+  border-style: solid;
+}
+.lp-drop input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.lp-drop b {
+  font: 600 15px/1.3 var(--ui);
+  color: #f3ece2;
+  word-break: break-all;
+}
+.lp-drop small {
+  font: 400 12.5px/1.45 var(--ui);
+  color: rgba(243, 236, 226, 0.6);
+}
+.lp-3d-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.lp-3d .lp-f {
+  color: rgba(243, 236, 226, 0.65);
+}
+.lp-3d .lp-f input {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: transparent;
+}
+.lp-keys {
+  grid-template-columns: repeat(3, 1fr);
+}
+.lp-3d .lp-meet legend {
+  color: rgba(243, 236, 226, 0.65);
+}
+.lp-3d .lp-meet span {
+  border-color: rgba(255, 255, 255, 0.2);
+  font-size: 13px;
+}
+.lp-3d .lp-meet input:checked + span {
+  background: #f3ece2;
+  border-color: #f3ece2;
+  color: var(--brown);
+}
+.plan-status {
+  margin: 0;
+  min-height: 0;
+  font: 500 14px/1.4 var(--ui);
+  color: #ffb4a8;
+}
+.plan-status:empty {
+  display: none;
+}
+.lp-small-l {
+  color: rgba(243, 236, 226, 0.55);
+}
+.lp-small-l a {
+  color: inherit;
+}
+.plan-thanks {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.plan-thanks .lp-fh {
+  color: #f3ece2;
+}
+.plan-thanks p {
+  margin: 0;
+  color: rgba(243, 236, 226, 0.8);
+}
+/* recent projects */
+.lp-proj {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.lp-pj {
+  display: grid;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+.lp-pj img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: 18px;
+  margin-bottom: 8px;
+  transition: transform 0.8s var(--out);
+}
+.lp-pj:hover img {
+  transform: translateY(-4px);
+}
+.lp-pj b {
+  font: 600 16px/1.3 var(--ui);
+}
+.lp-pj span {
+  font: 400 14px/1.45 var(--ui);
+  color: var(--body);
+}
+.lp .lp-photos {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 40px;
+}
+@media (max-width: 900px) {
+  .lp-3d-grid {
+    grid-template-columns: 1fr;
+  }
+  .lp-proj {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 759px) {
+  .lp-bg img {
+    object-position: 50% 20%;
+  }
+  .lp-bg::after {
+    background: linear-gradient(180deg, rgba(26, 19, 16, 0.2) 0%, rgba(26, 19, 16, 0.35) 40%, rgba(26, 19, 16, 0.9) 78%);
+  }
+  .lp-3d {
+    padding-block: 88px 64px;
+  }
+  .lp-3d-head {
+    margin-bottom: 32px;
+  }
+  .lp-3d-h {
+    font-size: 40px;
+  }
+  .lp-3d-sub {
+    font-size: 16px;
+  }
+  .lp-styles {
+    grid-template-columns: repeat(3, 78%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0 calc(var(--side) * -1);
+    padding: 4px var(--side) 6px;
+    scrollbar-width: none;
+  }
+  .lp-styles legend {
+    padding-left: var(--side);
+  }
+  .lp-style:first-of-type {
+    grid-column: auto;
+  }
+  .lp-style:first-of-type .lp-style-img img {
+    aspect-ratio: 4/3;
+  }
+  .lp-style {
+    scroll-snap-align: start;
+  }
+  .lp-3d-row {
+    grid-template-columns: 1fr;
+  }
+  .lp-proj {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 72%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: 0 calc(var(--side) * -1);
+    padding: 0 var(--side);
+    scrollbar-width: none;
+  }
+  .lp-pj {
+    scroll-snap-align: start;
+  }
+  .lp .lp-photos {
+    grid-template-columns: repeat(4, 70%);
+  }
+  .lp-3d {
+    scroll-snap-align: start;
+  }
+}
+/* let the interior show: darken only behind the words */
+.lp .lp-bg::after {
+  background: linear-gradient(90deg, rgba(26, 19, 16, 0.78) 0%, rgba(26, 19, 16, 0.42) 42%, rgba(26, 19, 16, 0.08) 68%, rgba(26, 19, 16, 0) 100%),
+    linear-gradient(180deg, rgba(26, 19, 16, 0.35) 0%, rgba(26, 19, 16, 0) 22%);
+}
+.lp-style:first-of-type .lp-style-img img {
+  object-position: 50% 58%;
+}
+@media (max-width: 759px) {
+  .lp .lp-bg::after {
+    background: linear-gradient(180deg, rgba(26, 19, 16, 0.3) 0%, rgba(26, 19, 16, 0) 16%, rgba(26, 19, 16, 0) 42%, rgba(26, 19, 16, 0.72) 64%, rgba(26, 19, 16, 0.94) 100%);
+  }
+  .lp .lp-bg img {
+    object-position: 50% 30%;
+  }
+}
+/* project covers carry their own caption art: show them whole */
+@media (min-width: 760px) {
+  .lp-proj {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+.lp-pj img {
+  aspect-ratio: 1200/627;
+}
+@media (max-width: 759px) {
+  .lp-proj {
+    grid-auto-columns: 86%;
+  }
+}
+@media (max-width: 759px) {
+  /* phone rails: first card lines up with the page edge, not the screen edge */
+  .lp-proj,
+  .lp-films,
+  .lp .lp-photos,
+  .lp-styles {
+    scroll-padding-inline: var(--side);
+  }
+}
+
+/* ---------- Landing v3: minimal hero, big clear buttons (25 Nov 2026) ---------- */
+.lpb {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: 999px;
+  font: 700 16px/1 var(--ui);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.35s var(--out), box-shadow 0.35s, filter 0.35s;
+}
+.lpb:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+.lpb:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.lpb-red {
+  color: #fff;
+  background: linear-gradient(180deg, #d61a12 0%, #b80000 55%, #940000 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.28) inset, 0 14px 34px rgba(184, 0, 0, 0.45);
+}
+.lpb-gold {
+  color: #2a1e18;
+  background: linear-gradient(135deg, #fff4dc 0%, #ecd3a0 45%, #c9a25e 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 14px 34px rgba(201, 162, 94, 0.45);
+}
+.lpb-3d {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: #2a1e18;
+  color: #f1d9a4;
+  font: 800 12px/1 var(--ui);
+  letter-spacing: 0.04em;
+}
+/* the 3D button pulses gently so it is found */
+.lp-hero .lpb-gold::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid rgba(241, 217, 164, 0.9);
+  animation: lpbPulse 2.4s var(--out) infinite;
+  pointer-events: none;
+}
+@keyframes lpbPulse {
+  0% { opacity: 0.9; transform: scale(1); }
+  80%, 100% { opacity: 0; transform: scale(1.12, 1.35); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-hero .lpb-gold::after { animation: none; opacity: 0; }
+}
+.lp .lp-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+.lp .lp-cta .lp-jump {
+  display: inline-flex;
+}
+.lp-hero h1 {
+  font-size: clamp(44px, 5.6vw, 80px);
+  line-height: 1.02;
+  max-width: 9.5em;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
+}
+.lp .lp-sub {
+  margin: 20px 0 0;
+  font: 500 19px/1.5 var(--ui);
+  color: #f6efe4;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.4);
+}
+.lp-form .lp-submit,
+.lp-3d-form .lp-submit {
+  width: 100%;
+  margin-top: 6px;
+}
+.lp-3d-head .lp-3d-h {
+  font-size: clamp(40px, 5vw, 68px);
+}
+.lp-final {
+  align-items: center;
+}
+.lp-sticky.lpb {
+  display: none;
+}
+@media (max-width: 759px) {
+  .lp .lp-cta {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 26px;
+    gap: 12px;
+  }
+  .lp .lp-cta .lpb {
+    width: 100%;
+  }
+  .lp-hero h1 {
+    font-size: 46px;
+  }
+  .lp .lp-sub {
+    font-size: 17px;
+  }
+  .lp-sticky.lpb {
+    display: inline-flex;
+  }
+  .lp-final .lpb {
+    width: 100%;
+  }
+}
+.lp-3d-h span {
+  display: inline-block;
+}
+@media (max-width: 759px) {
+  .lp-3d-head .lp-3d-h {
+    font-size: 38px;
+  }
+  .lp-styles legend {
+    padding-left: 0;
+  }
+}
+
+/* ---------- Header booking button: solid red so it is seen first (25 Nov 2026) ---------- */
+.nav .inq {
+  position: relative;
+  overflow: hidden;
+  height: 38px;
+  padding: 0 18px;
+  border: 0;
+  color: #fff;
+  background: linear-gradient(180deg, #d61a12 0%, #b80000 60%, #9a0000 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 6px 18px rgba(184, 0, 0, 0.45);
+  font: 700 12.5px/1 var(--ui);
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.nav .inq:hover {
+  background: linear-gradient(180deg, #e3261d 0%, #c40000 60%, #a30000 100%);
+  color: #fff;
+}
+.nav .inq svg {
+  width: 14px;
+  height: 14px;
+}
+/* a soft light sweeps across every few seconds */
+.nav .inq::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  animation: inqShine 4.5s ease-in-out 1.5s infinite;
+  pointer-events: none;
+}
+@keyframes inqShine {
+  0% { left: -60%; }
+  30%, 100% { left: 130%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav .inq::after { animation: none; display: none; }
+}
+@media (min-width: 760px) {
+  .nav .inq {
+    letter-spacing: 0.02em;
+  }
+}
+@media (max-width: 759px) {
+  .nav .inq {
+    height: 36px;
+    padding: 0 14px;
+    font-size: 12px;
+    letter-spacing: 0.01em;
+  }
+}
+@media (max-width: 759px) {
+  .nav .inq {
+    height: 34px;
+    padding: 0 11px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 370px) {
+  .nav .inq { font-size: 10px; padding: 0 9px; }
+}
+
+/* ---------- Landing v4: budget pills, next steps, light films (25 Nov 2026) ---------- */
+.lp-budget {
+  grid-template-columns: 1fr 1fr;
+}
+.lp-budget span {
+  font-size: 14px;
+}
+.lp-thanks p {
+  margin: 0 0 6px;
+  color: var(--body);
+}
+.lp-next {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 14px;
+  row-gap: 2px;
+  align-items: center;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.3s, transform 0.35s var(--out);
+}
+.lp-next:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+.lp-next .lpb-3d {
+  grid-row: 1 / 3;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+.lp-next b {
+  font: 700 16px/1.2 var(--ui);
+}
+.lp-next small {
+  font: 400 13px/1.3 var(--ui);
+  color: var(--muted);
+}
+.lp-play {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #000;
+}
+.lp-play img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9/16;
+  object-fit: cover;
+}
+.lp-play span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.lp-play span::after {
+  content: "";
+  position: absolute;
+  left: 26px;
+  top: 21px;
+  border-left: 18px solid var(--red);
+  border-top: 11px solid transparent;
+  border-bottom: 11px solid transparent;
+}
+.lp-films video {
+  width: 100%;
+}
+.lp-site {
+  display: inline-block;
+  margin-top: 28px;
+  font: 600 15px/1 var(--ui);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--gold);
+}
+/* ad landing page: no menu, so the only actions are booking and the 3D design */
+html:has(.lp) .nav .menu-btn {
+  visibility: hidden;
+}
+@media (max-width: 759px) {
+  /* phone: the form sits in the middle of its screen */
+  .lp .lp-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+/* ---------- Buttons, refined (25 Nov 2026, late): flat fills, no glow, no gradient ----------
+   Premium sites (Apple, Minotti, Poliform, B&O) use one solid colour, a thin border for the
+   second button, medium-weight text and no shadows. Same here. */
+.lpb {
+  min-height: 52px;
+  padding: 0 28px;
+  gap: 10px;
+  font: 600 15px/1 var(--ui);
+  letter-spacing: 0.01em;
+  box-shadow: none;
+  filter: none;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+.lpb:hover {
+  transform: none;
+  filter: none;
+}
+.lpb-red {
+  background: var(--red);
+  border: 1px solid var(--red);
+  box-shadow: none;
+}
+.lpb-red:hover {
+  background: #9a0000;
+  border-color: #9a0000;
+}
+.lpb-gold {
+  color: var(--brown);
+  background: #f6f0e6;
+  border: 1px solid #f6f0e6;
+  box-shadow: none;
+}
+.lpb-gold:hover {
+  background: #fff;
+  border-color: #fff;
+}
+.lp-hero .lpb-gold::after {
+  display: none;
+}
+.lpb-3d {
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: var(--brown);
+  color: #f6f0e6;
+  font: 700 11px/1 var(--ui);
+}
+/* on light backgrounds the second button is an outline */
+.lp-final .lpb-gold {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.lp-final .lpb-gold:hover {
+  background: var(--ink);
+  color: #fff;
+}
+.lp-final .lpb-gold:hover .lpb-3d {
+  background: #fff;
+  color: var(--ink);
+}
+/* in the dark 3D section the send button is the light one */
+.lp-3d-form .lpb-gold:hover {
+  background: #fff;
+}
+.lp-sticky.lpb {
+  box-shadow: 0 8px 24px rgba(26, 19, 16, 0.18);
+}
+/* header booking button: flat red, no shine */
+.nav .inq {
+  background: var(--red);
+  box-shadow: none;
+  font-weight: 600;
+}
+.nav .inq:hover {
+  background: #9a0000;
+}
+.nav .inq::after {
+  display: none;
+}
+
+/* ---------- Landing: sample 3D walkthrough video (26 Nov 2026) ---------- */
+.lp-demo {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.lp-demo-v {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: 22px;
+  background: #2a1e18;
+}
+.lp-demo figcaption {
+  font: 500 13px/1.4 var(--ui);
+  color: rgba(243, 236, 226, 0.6);
+}
+@media (min-width: 901px) {
+  .lp-3d-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .lp-demo {
+    max-width: 460px;
+    justify-self: center;
+  }
+}
+@media (max-width: 759px) {
+  .lp-3d-head .lp-3d-h { font-size: 33px; }
+}
+
+/* Home "Why homes uniquely built": the word Why, then the real tagline logo on its own line */
+.why-h span {
+  display: block;
+}
+.why-h img {
+  display: block;
+  width: min(440px, 100%);
+  height: auto;
+  margin-top: 14px;
+}
+
+/* Smoother cards (26 Nov 2026): a plain gradient instead of a live blur, which made swiping lag on phones */
+.t3-blur {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  -webkit-mask: none;
+  mask: none;
+  background: linear-gradient(180deg, rgba(26, 19, 16, 0) 35%, rgba(26, 19, 16, 0.35) 62%, rgba(26, 19, 16, 0.78) 100%);
+}
+
+/* ---------- Landing: design inspiration gallery (26 Nov 2026) ---------- */
+.lp-insp {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.lp-insp img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: 16px;
+}
+@media (max-width: 759px) {
+  .lp-insp {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 70%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--side);
+    margin: 0 calc(var(--side) * -1);
+    padding: 0 var(--side);
+    scrollbar-width: none;
+  }
+  .lp-insp img {
+    scroll-snap-align: start;
+  }
+  .lp-budget {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .lp-budget span {
+    font-size: 13px;
+    padding-inline: 4px;
+  }
+}
+.lp-budget {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+/* ---------- Phone swipe sections v2 (27 Nov 2026) ----------
+   1. Sections use the full screen height (lvh). Before, they used the smallest height (svh),
+      so when Safari hid its address bar a strip of the next section showed at the bottom.
+   2. The home walkthrough is shorter on phones and stops at its chapters:
+      swipe 1 = the gate opens, then two more stops, then the next section.
+   3. The landing page moves one section per swipe too. */
+.walk-stop {
+  display: none;
+}
+@media (max-width: 759px) {
+  html:has(#walk) #ads {
+    height: 100vh;
+    height: 100lvh;
+  }
+  html:has(#walk) #why,
+  html:has(#walk) #films,
+  html:has(#walk) main > section.wrap,
+  html:has(#walk) main > section.chapter,
+  html:has(#walk) #visit > .reel,
+  html:has(#walk) #visit > form {
+    min-height: 100vh;
+    min-height: 100lvh;
+  }
+  html:has(#walk) .walk {
+    height: 400vh;
+    height: 400lvh;
+  }
+  .walk-stop {
+    display: block;
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    top: calc(var(--p) * 300vh);
+    top: calc(var(--p) * 300lvh);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    pointer-events: none;
+  }
+
+  /* landing page */
+  html:has(.lp) {
+    scroll-snap-type: y mandatory;
+  }
+  .lp .lp-copy,
+  .lp .lp-form,
+  .lp .lp-3d,
+  .lp .lp-sec {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  html:has(.lp) footer {
+    scroll-snap-align: end;
+  }
+  .lp .lp-bg {
+    height: 100vh;
+    height: 100lvh;
+  }
+  .lp .lp-copy,
+  .lp .lp-form {
+    min-height: 100vh;
+    min-height: 100lvh;
+  }
+  .lp .lp-3d,
+  .lp .lp-sec {
+    min-height: 100vh;
+    min-height: 100lvh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+/* ---------- Press feel (27 Nov 2026): buttons sink a little when pressed, with a soft ripple ---------- */
+a,
+button,
+[role="button"],
+summary,
+label {
+  -webkit-tap-highlight-color: transparent;
+}
+.is-pressed {
+  transform: scale(0.965) !important;
+  transition: transform 0.08s ease-out !important;
+}
+.btn,
+.lpb,
+.inq,
+.t3-btn,
+.lp-next,
+.lp-submit,
+.calc-nav button,
+.calc-cta a {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.press-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.18;
+  transform: scale(0);
+  pointer-events: none;
+  z-index: -1;
+  animation: pressRipple 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes pressRipple {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-pressed {
+    transform: none !important;
+  }
+}
+/* overflow: hidden made the hero its own scroll box, so its two phone screens were not swipe stops */
+.lp .lp-hero {
+  overflow: clip;
+}
+@media (max-width: 759px) {
+  /* the walkthrough itself is not a snap area (a tall area lets a swipe stop anywhere); its stops are */
+  html:has(#walk) #walk {
+    scroll-snap-align: none;
+  }
+}
+@media (max-width: 759px) {
+  /* the form already has room for the menu bar inside it, so it snaps flush to the top */
+  .lp .lp-form {
+    scroll-margin-top: 0;
+  }
+}
+/* what happens after booking (keeps the experience high right after the form) */
+.lp-steps {
+  list-style: none;
+  margin: 4px 0 8px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  counter-reset: s;
+}
+.lp-steps li {
+  counter-increment: s;
+  display: grid;
+  grid-template-columns: 28px auto 1fr;
+  gap: 10px;
+  align-items: baseline;
+  font: 400 15px/1.45 var(--ui);
+  color: var(--ink);
+}
+.lp-steps li::before {
+  content: counter(s);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font: 700 12px/1 var(--ui);
+}
+.lp-steps b {
+  font-weight: 700;
+}
+
+/* ---------- Booking success (27 Nov 2026): blue tick like a payment app ---------- */
+.ok-mark {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  margin: 0 0 6px;
+}
+.ok-mark svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ok-c {
+  fill: #1a73e8;
+  transform-origin: 26px 26px;
+  transform: scale(0);
+}
+.ok-t {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 34;
+  stroke-dashoffset: 34;
+}
+.ok-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #1a73e8;
+  opacity: 0;
+}
+.ok-mark.on .ok-c {
+  animation: okPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.ok-mark.on .ok-t {
+  animation: okDraw 0.32s 0.26s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.ok-mark.on .ok-ring {
+  animation: okRing 0.9s 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes okPop {
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes okDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes okRing {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ok-mark .ok-c {
+    transform: none;
+  }
+  .ok-mark .ok-t {
+    stroke-dashoffset: 0;
+  }
+  .ok-mark.on * {
+    animation: none !important;
+  }
+}
+.ok-title {
+  margin: 0;
+}
+.ok-sub {
+  margin: 2px 0 6px;
+  color: var(--body);
+}
+.ok-card {
+  margin: 4px 0 6px;
+  padding: 4px 16px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid rgba(26, 115, 232, 0.18);
+  display: grid;
+}
+.ok-card > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px dashed rgba(42, 30, 24, 0.12);
+}
+.ok-card > div:last-child {
+  border-bottom: 0;
+}
+.ok-card dt {
+  font: 500 13px/1.3 var(--ui);
+  color: var(--muted);
+}
+.ok-card dd {
+  margin: 0;
+  font: 700 14px/1.3 var(--ui);
+  color: var(--ink);
+  text-align: right;
+}
+.ok-next {
+  margin: 4px 0 8px;
+  padding: 0 0 0 18px;
+  display: grid;
+  gap: 6px;
+  font: 400 14px/1.5 var(--ui);
+  color: var(--body);
+}
+.ok-next li::marker {
+  color: #1a73e8;
+  font-weight: 700;
+}
+/* the dark 3D section */
+.plan-thanks .ok-mark {
+  margin-bottom: 4px;
+}
+/* home pop-up */
+.hpop-ok {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+}
+.hpop-ok .ok-mark {
+  width: 64px;
+  height: 64px;
+}
+.hpop-ok b {
+  font: 700 18px/1.3 var(--ui);
+}
+/* other site forms: the tick sits above their thank-you text */
+.form-thanks > .ok-mark {
+  margin-bottom: 4px;
+}
+
+/* ---------- Desktop: one section per scroll too (27 Nov 2026) ----------
+   Same idea as phones: each home and landing section starts on a screen of its own, and the
+   walkthrough stops at the gate and its chapters. Taller sections scroll inside before the next. */
+@media (min-width: 760px) {
+  html:has(#walk),
+  html:has(.lp) {
+    scroll-snap-type: y mandatory;
+  }
+  html:has(#walk) main > section,
+  html:has(#walk) #visit > .reel,
+  html:has(#walk) #visit > form,
+  .lp .lp-hero,
+  .lp .lp-3d,
+  .lp .lp-sec {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  html:has(#walk) #walk {
+    scroll-snap-align: none;
+    height: 400vh;
+  }
+  html:has(#walk) #visit {
+    scroll-snap-align: none;
+  }
+  html:has(#walk) footer,
+  html:has(.lp) footer {
+    scroll-snap-align: end;
+  }
+  .walk-stop {
+    display: block;
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    top: calc(var(--p) * 300vh);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    pointer-events: none;
+  }
+  html:has(#walk) #why,
+  html:has(#walk) #films,
+  html:has(#walk) main > section.wrap,
+  html:has(#walk) main > section.chapter,
+  html:has(#walk) #visit > .reel,
+  html:has(#walk) #visit > form,
+  .lp .lp-3d,
+  .lp .lp-sec {
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .lp .lp-hero {
+    min-height: 100vh;
+  }
+}
+
+/* ---------- Calculator v2 and selection ticks (27 Nov 2026) ---------- */
+/* a blue tick badge on anything chosen: calculator cards, sizes, packages, add-ons, landing budget pills */
+.calc-sizes span,
+.calc-pk,
+.calc-card > span,
+.calc-chip > span,
+.lp-meet span {
+  position: relative;
+}
+.calc-sizes input:checked + span::after,
+.calc-pack input:checked + .calc-pk::after,
+.calc-card input:checked + span::after,
+.calc-chip input:checked + span::after,
+.lp-meet input:checked + span::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1a73e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 15px no-repeat;
+  box-shadow: 0 0 0 2px #fff;
+  animation: tickPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 2;
+}
+.lp-meet input:checked + span::after {
+  width: 18px;
+  height: 18px;
+  top: -6px;
+  right: -6px;
+  background-size: 12px;
+}
+@keyframes tickPop {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .calc-sizes input:checked + span::after,
+  .calc-pack input:checked + .calc-pk::after,
+  .calc-card input:checked + span::after,
+  .calc-chip input:checked + span::after,
+  .lp-meet input:checked + span::after {
+    animation: none;
+  }
+}
+/* landing budget: four pills, two by two */
+.lp .lp-budget {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* tabs */
+.calc-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 20px;
+  border-radius: 999px;
+  background: rgba(42, 30, 24, 0.06);
+}
+.calc-tab {
+  border: 0;
+  background: transparent;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font: 600 14px/1 var(--ui);
+  color: var(--body);
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+.calc-tab.on {
+  background: var(--brown);
+  color: #f3ece2;
+}
+/* progress */
+.calc-progress {
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(42, 30, 24, 0.08);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.calc-progress span {
+  display: block;
+  height: 100%;
+  background: #1a73e8;
+  transform-origin: 0 50%;
+  transform: scaleX(0.125);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* choice cards (kitchen and wardrobe) */
+.calc-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+}
+.calc-card {
+  position: relative;
+  cursor: pointer;
+}
+.calc-card input,
+.calc-chip input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.calc-card > span {
+  display: grid;
+  gap: 4px;
+  height: 100%;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: #fff;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+.calc-card b {
+  font: 700 15px/1.2 var(--ui);
+}
+.calc-card small {
+  font: 400 13px/1.4 var(--ui);
+  color: var(--muted);
+}
+.calc-card input:checked + span {
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 1px #1a73e8, 0 10px 24px rgba(26, 115, 232, 0.12);
+}
+.calc-card input:focus-visible + span,
+.calc-chip input:focus-visible + span {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.calc-pack input:checked + .calc-pk {
+  border-color: #1a73e8 !important;
+  box-shadow: 0 0 0 1px #1a73e8, 0 10px 24px rgba(26, 115, 232, 0.12);
+}
+/* add-ons */
+.calc-sub {
+  margin: 18px 0 10px;
+  font: 600 12px/1 var(--ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.calc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.calc-chip {
+  position: relative;
+  cursor: pointer;
+}
+.calc-chip > span {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font: 500 14px/1 var(--ui);
+  transition: border-color 0.25s, background 0.25s;
+}
+.calc-chip input:checked + span {
+  border-color: #1a73e8;
+  background: rgba(26, 115, 232, 0.06);
+}
+/* rooms: chosen rows light up, the number bumps */
+.calc-rooms li.on {
+  border-color: rgba(26, 115, 232, 0.5) !important;
+  background: rgba(26, 115, 232, 0.04);
+}
+.calc-count output.bump {
+  animation: countBump 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes countBump {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.calc-picked {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(26, 115, 232, 0.07);
+  color: #174ea6;
+  font: 600 13px/1.4 var(--ui);
+}
+/* steps slide in */
+.calc-in {
+  animation: calcIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes calcIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.calc-result .ok-mark {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 8px;
+}
+@media (max-width: 759px) {
+  .calc-tabs {
+    display: flex;
+  }
+  .calc-tab {
+    flex: 1;
+    padding: 10px 8px;
+  }
+  .calc-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Every page: one section per swipe or scroll (27 Nov 2026) ----------
+   site.js marks the top of each screen with .snap-start and pads short screens to fill the
+   window. The home page and the landing page keep their own rules above. */
+html.snap-pages {
+  scroll-snap-type: y mandatory;
+}
+html.snap-pages .snap-start {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+/* the very bottom of the page is a stop too (a marker after the footer; snapping the footer
+   itself made Chrome jump to the bottom on load) */
+.snap-end {
+  display: block;
+  height: 1px;
+  margin-top: -1px;
+  scroll-snap-align: end;
+}
+
+/* ---------- Thank-you after a form: centred, with room around it (27 Nov 2026) ---------- */
+.form-thanks:not([hidden]) {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  padding: clamp(32px, 5vw, 64px) clamp(20px, 4vw, 48px);
+  min-height: 100%;
+  box-sizing: border-box;
+}
+.req form:has(.form-thanks:not([hidden])) {
+  place-content: center;
+  justify-items: center;
+}
+.form-thanks > .ok-mark {
+  margin: 0 auto 8px;
+}
+.form-thanks .lead,
+.form-thanks p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Click ring: every tap or click shows a small ring where it landed ---------- */
+.click-ring {
+  position: fixed;
+  z-index: 9999;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  border: 2px solid #c8a848;
+  pointer-events: none;
+  transform: scale(0.3);
+  opacity: 0.9;
+  animation: clickRing 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes clickRing {
+  to {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* ---------- Calculator v3: seven steps with a picture on every choice (27 Nov 2026) ---------- */
+.calc-steps {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.calc-steps li {
+  letter-spacing: 0.06em;
+  font-size: 11px;
+  gap: 8px;
+}
+.calc-steps li.skip {
+  opacity: 0.35;
+}
+.calc-steps li.done .calc-dot {
+  background: #1a73e8;
+  border-color: #1a73e8;
+}
+.calc-steps li.on,
+.calc-steps li.done {
+  border-color: #1a73e8;
+}
+.calc-progress span {
+  background: #1a73e8;
+}
+/* picture cards */
+.calc-pics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 8px;
+}
+.calc-pics.c3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.calc-pics.c5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.calc-pic {
+  position: relative;
+  cursor: pointer;
+  display: block;
+}
+.calc-pic input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.calc-pic-in {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  height: 100%;
+  padding: 8px 8px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+.calc-pic-in img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  background: #efe9e1;
+}
+.calc-pic-in b {
+  font: 600 15px/1.25 var(--ui);
+  padding-inline: 4px;
+}
+.calc-pic-in small {
+  font: 400 12.5px/1.4 var(--ui);
+  color: var(--muted);
+  padding-inline: 4px;
+}
+.calc-pic:hover .calc-pic-in {
+  border-color: rgba(26, 115, 232, 0.4);
+}
+.calc-pic input:checked + .calc-pic-in {
+  border-color: #1a73e8;
+  box-shadow: 0 10px 28px rgba(26, 115, 232, 0.16);
+}
+.calc-pic input:focus-visible + .calc-pic-in {
+  outline: 2px solid #1a73e8;
+  outline-offset: 2px;
+}
+.calc-pic input:checked + .calc-pic-in::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #1a73e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 17px no-repeat;
+  box-shadow: 0 0 0 3px #fff;
+  animation: tickPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* checkbox cards show an empty square until picked, so people know they can pick several */
+.calc-pic input[type="checkbox"]:not(:checked) + .calc-pic-in::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 2px solid #fff;
+  background: rgba(0, 0, 0, 0.18);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+.calc-pane .calc-sub {
+  margin: 22px 0 10px;
+}
+.calc-pane .calc-chips {
+  gap: 8px;
+}
+/* rooms with a small picture */
+.calc-rooms li {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  padding: 8px 12px 8px 8px;
+}
+.calc-rooms li img {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.calc-result .calc-compare {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 860px) {
+  .calc-pics,
+  .calc-pics.c3,
+  .calc-pics.c5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .calc-pic-in {
+    padding: 6px 6px 10px;
+    border-radius: 14px;
+  }
+  .calc-pic-in b {
+    font-size: 14px;
+  }
+  .calc-pic-in small {
+    font-size: 11.5px;
+  }
+  .calc-rooms {
+    grid-template-columns: 1fr;
+  }
+  .calc-steps {
+    grid-template-columns: repeat(7, auto);
+    justify-content: space-between;
+  }
+  .calc-steps .calc-sl {
+    display: none;
+  }
+  .calc-steps li.on .calc-sl {
+    display: inline;
+  }
+}
+
+/* ---------- Section headings: title, then its line underneath (27 Nov 2026) ----------
+   The short line used to sit in the far right corner; now it reads straight after the title.
+   The small corner label of the "01 Portfolio" row is dropped (the title says the same). */
+.split-head {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  margin-bottom: 36px;
+}
+.split-head .side {
+  gap: 18px;
+  padding-bottom: 0;
+}
+.split-head .side .lead {
+  max-width: 620px;
+}
+.split-head .side:empty {
+  display: none;
+}
+.chap-head span:last-child:not(:nth-child(2)) {
+  display: none;
+}
+
+/* ---------- Home page on computers: each section fits one screen (27 Nov 2026) ----------
+   Less empty space above and below each section, and the card rows shrink on short laptop screens,
+   so a whole section (title, cards and the scroll line) is on screen at once. */
+@media (min-width: 760px) {
+  html:has(#walk) main > section.chapter .chap-head {
+    display: none;
+  }
+  html:has(#walk) main > section.chapter {
+    padding-top: clamp(84px, 12vh, 120px) !important;
+    padding-bottom: clamp(28px, 5vh, 56px) !important;
+  }
+  html:has(#walk) .t3-rail + .wrap {
+    margin-top: 0;
+  }
+  html:has(#walk) #home-calc {
+    justify-content: flex-start;
+  }
+  /* "Plan your home" form: centred in its panel, with room around it */
+  html:has(#walk) #visit > form .form-body,
+  html:has(#walk) #visit > form .form-thanks {
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 759px) {
+  html:has(#walk) #visit > form .form-body {
+    width: 100%;
+  }
+}
+
+
+/* ---------- Pincode suggestions (every form) ---------- */
+.pin-wrap {
+  position: relative;
+}
+.pin-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 60;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: #fff;
+  color: #2a1e18;
+  border: 1px solid rgba(42, 30, 24, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(42, 30, 24, 0.18);
+  max-height: 260px;
+  overflow: auto;
+  font: 500 14px/1.3 var(--ui, sans-serif);
+  text-align: left;
+}
+.pin-list[hidden] {
+  display: none;
+}
+.pin-list .pin-hint {
+  padding: 6px 10px 8px;
+  font-size: 12px;
+  color: #7a6a5c;
+}
+.pin-list button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pin-list button b {
+  font-weight: 700;
+  color: #1a73e8;
+}
+.pin-list button:hover,
+.pin-list button.on {
+  background: #eef4fd;
+}
+/* pincode list inside the offer pop-up: in the flow (the card clips anything outside it) */
+.pin-list li {
+  display: block;
+  width: 100%;
+  border: 0 !important;
+  margin: 0 !important;
+  padding: 0;
+  background: none !important;
+}
+.pin-list li.pin-hint {
+  padding: 6px 10px 8px;
+}
+.pin-list button,
+.hpop-f .pin-list button {
+  height: auto !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: #2a1e18 !important;
+  padding: 9px 10px !important;
+  font: 500 14px/1.3 var(--ui, sans-serif) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  justify-content: space-between !important;
+}
+.pin-list button:hover,
+.pin-list button.on,
+.hpop-f .pin-list button:hover,
+.hpop-f .pin-list button.on {
+  background: #eef4fd !important;
+}
+.hpop .pin-list {
+  position: static !important;
+  width: auto !important;
+  max-height: 150px;
+  margin-top: -4px;
+  box-shadow: none;
+  display: block;
+}
+.hpop .pin-list[hidden] {
+  display: none;
+}
+
+/* ---------- OTP panel over a form (27 Nov 2026) ---------- */
+.otp-host {
+  position: relative;
+}
+.otp-box {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(42, 30, 24, 0.55);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.otp-box.on {
+  opacity: 1;
+}
+.otp-card {
+  width: min(100%, 380px);
+  display: grid;
+  gap: 12px;
+  padding: 26px 22px 18px;
+  border-radius: 22px;
+  background: #fff;
+  color: #2a1e18;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  transform: translateY(12px) scale(0.98);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.otp-box.on .otp-card {
+  transform: none;
+}
+.otp-t {
+  margin: 0;
+  font: 600 19px/1.25 var(--ui, sans-serif);
+}
+.otp-s {
+  margin: 0;
+  font: 400 14px/1.5 var(--ui, sans-serif);
+  color: #6b5d52;
+}
+.otp-s b {
+  color: #2a1e18;
+  white-space: nowrap;
+}
+.otp-box .otp-change,
+.otp-box .otp-again {
+  display: inline;
+  height: auto !important;
+  width: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  color: #1a73e8 !important;
+  font: 600 13px/1.4 var(--ui, sans-serif) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  box-shadow: none !important;
+}
+.otp-box .otp-again:disabled {
+  color: #9a8c80 !important;
+  text-decoration: none;
+  cursor: default;
+}
+.otp-box .otp-in {
+  width: 100%;
+  height: 56px;
+  margin: 4px 0 0;
+  padding: 0 12px;
+  border: 1.5px solid rgba(42, 30, 24, 0.18) !important;
+  border-radius: 14px !important;
+  background: #f7f3ee !important;
+  color: #2a1e18 !important;
+  text-align: center;
+  font: 600 26px/1 var(--ui, sans-serif) !important;
+  letter-spacing: 0.45em;
+  outline: none;
+}
+.otp-box .otp-in:focus {
+  border-color: #1a73e8 !important;
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.18);
+}
+.otp-err {
+  min-height: 18px;
+  margin: 0;
+  font: 500 13px/1.4 var(--ui, sans-serif);
+  color: #b80000;
+}
+.otp-box .otp-go {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ---------- Budget pills in the offer pop-up (27 Nov 2026) ---------- */
+.hpop-budget {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.hpop-budget[hidden] {
+  display: none;
+}
+.hpop-budget legend {
+  grid-column: 1 / -1;
+  padding: 0 0 6px 4px;
+  font: 600 12px/1.2 var(--ui, sans-serif);
+  color: #6b5d52;
+}
+.hpop-budget label {
+  position: relative;
+  cursor: pointer;
+}
+.hpop-budget input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.hpop-budget span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(42, 30, 24, 0.14);
+  background: #f5f1ec;
+  font: 600 13.5px/1 var(--ui, sans-serif);
+  color: #2a1e18;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.hpop-budget input:checked + span {
+  background: #2a1e18;
+  border-color: #2a1e18;
+  color: #fff;
+}
+.hpop-budget input:checked + span::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #1a73e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat;
+  box-shadow: 0 0 0 2px #fff;
+  animation: tickPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.hpop-budget input:focus-visible + span {
+  outline: 2px solid #1a73e8;
+  outline-offset: 2px;
+}
+.hpop-budget span {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+/* ---------- Home: "Plan your home" is now the calculator, next to the film (27 Nov 2026) ---------- */
+.visit-calc {
+  background: var(--brown);
+  color: #f3ece2;
+  border-radius: var(--rr);
+  padding: clamp(28px, 4vw, 56px);
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  min-width: 0;
+}
+.visit-calc .form-h {
+  margin: 0;
+}
+.visit-calc .form-intro {
+  margin: 0 0 12px;
+  max-width: 620px;
+  color: rgba(243, 236, 226, 0.72);
+}
+.visit-calc .calc {
+  max-width: none;
+  width: 100%;
+}
+/* the tall calculator panel is a stop of its own, so it can be scrolled through */
+html:has(#walk) #visit > .visit-calc {
+  scroll-snap-align: start;
+}
+@media (min-width: 861px) {
+  #visit.req-reel {
+    align-items: start;
+  }
+  #visit .side.reel {
+    position: sticky;
+    top: 88px;
+  }
+}
+@media (max-width: 860px) {
+  .visit-calc {
+    padding: 28px 14px 20px;
+  }
+  .visit-calc .calc {
+    padding: 16px 12px;
+  }
+}
+.visit-calc .calc {
+  color: var(--ink);
+}
+@media (min-width: 861px) {
+  html:has(#walk) #visit > .reel,
+  html:has(#walk) #visit > .visit-calc {
+    scroll-margin-top: 84px;
+  }
+}
+@media (max-width: 860px) {
+  .visit-calc {
+    padding-top: 84px; /* clear of the floating menu bar when the panel snaps to the top */
+  }
+}
+
+/* ---------- Calculator: start screen, pop-up window, richer cards (27 Nov 2026) ---------- */
+.calc[data-step="0"] .calc-progress,
+.calc[data-step="0"] .calc-steps,
+.calc[data-step="0"] .calc-nav {
+  display: none;
+}
+.calc-start {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: center;
+}
+.calc-start[hidden] {
+  display: none;
+}
+.calc-start-pics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.calc-start-pics img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+}
+.calc-start-pics img:nth-child(2) {
+  transform: translateY(-18px);
+}
+.calc-start-pics img:nth-child(3) {
+  transform: translateY(12px);
+}
+.calc-start-txt {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+.calc-start-txt .calc-q {
+  font-size: clamp(30px, 3.4vw, 44px);
+}
+.calc-start-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  font: 500 15.5px/1.45 var(--ui);
+  color: var(--body);
+}
+.calc-start-list li {
+  position: relative;
+  padding-left: 30px;
+}
+.calc-start-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #1a73e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat;
+}
+.calc-go {
+  min-height: 58px;
+  padding-inline: 34px;
+  font-size: 14px;
+  box-shadow: 0 14px 34px rgba(184, 0, 0, 0.28);
+}
+@media (max-width: 760px) {
+  .calc-start {
+    grid-template-columns: 1fr;
+  }
+  .calc-go {
+    width: 100%;
+    justify-content: center;
+  }
+}
+/* card details: short points like the current hubinterior.com calculator */
+.calc-pic-in ul {
+  margin: 2px 0 0;
+  padding: 0 4px 0 20px;
+  display: grid;
+  gap: 3px;
+  font: 400 12.5px/1.45 var(--ui);
+  color: var(--body);
+}
+.calc-pic-in img {
+  aspect-ratio: 4 / 3;
+}
+
+/* pop-up window */
+.calc-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: clamp(0px, 2vw, 28px);
+  background: rgba(26, 18, 14, 0.62);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.calc-modal[hidden] {
+  display: none;
+}
+.calc-modal.on {
+  opacity: 1;
+}
+.calc-modal-in {
+  position: relative;
+  width: min(1080px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 28px;
+  transform: translateY(16px);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.calc-modal.on .calc-modal-in {
+  transform: none;
+}
+.calc-modal .calc {
+  max-width: none;
+  margin: 0;
+  box-shadow: none;
+}
+.calc-modal-x {
+  position: sticky;
+  top: 12px;
+  float: right;
+  margin: 12px 12px -52px 0;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font: 400 24px/1 var(--ui);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+html.calc-modal-open,
+html.calc-modal-open body {
+  overflow: hidden;
+}
+@media (max-width: 760px) {
+  .calc-modal-in {
+    height: 100%;
+    border-radius: 0;
+  }
+  .calc-modal .calc {
+    border-radius: 0;
+    min-height: 100%;
+    padding-top: 56px;
+  }
+}
+
+/* home: the calculator card on the film, next to "Plan your home" */
+.reel-calc {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 3;
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  color: #fff;
+}
+.reel-calc p {
+  margin: 0;
+  display: grid;
+  gap: 2px;
+}
+.reel-calc b {
+  font: 600 17px/1.25 var(--ui);
+}
+.reel-calc span {
+  font: 400 13px/1.4 var(--ui);
+  opacity: 0.85;
+}
+.reel-calc .btn {
+  width: 100%;
+  justify-content: center;
+  min-height: 52px;
+}
+/* budget pills inside the dark home form */
+.form-budget legend {
+  color: rgba(243, 236, 226, 0.6);
+  font: 600 10.5px/1 var(--ui);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding-left: 0;
+}
+
+/* landing page: calculator band and button */
+.lpb-calc {
+  background: #fff;
+  color: #2a1e18;
+  border: 0;
+  cursor: pointer;
+}
+.lp-calc-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+}
+.lp-calc-pics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+}
+.lp-calc-pics img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+  display: block;
+}
+.lp-calc-pics img:first-child {
+  grid-row: span 2;
+}
+.lp-calc-txt {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.lp-calc-btn {
+  min-height: 60px;
+  padding-inline: 30px;
+  font-size: 17px;
+  border: 0;
+  cursor: pointer;
+  box-shadow: 0 14px 34px rgba(184, 0, 0, 0.28);
+}
+@media (max-width: 759px) {
+  .lp-calc-in {
+    grid-template-columns: 1fr;
+  }
+  .lp-calc-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+/* computers: the whole film (and its calculator card) fits on screen beside the form */
+@media (min-width: 861px) {
+  html:has(#walk) #visit > .side.reel {
+    height: calc(100vh - 112px) !important;
+    min-height: 0 !important;
+    max-height: 760px;
+    align-self: start;
+  }
+  html:has(#walk) #visit > form {
+    min-height: calc(100vh - 112px) !important;
+  }
+}
+
+/* ---------- Home: extra calls to action under sections (1 Dec 2026) ---------- */
+.sec-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(20px, 3vh, 32px);
+}
+.films .sec-cta {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- About: highlight pictures moved from the home page ---------- */
+.about-feat {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding-block: clamp(48px, 8vh, 96px);
+}
+.about-feat article {
+  position: relative;
+  border-radius: var(--rr);
+  overflow: hidden;
+  min-height: 460px;
+}
+.about-feat img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.about-feat .txt {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px;
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+}
+.about-feat h2 {
+  margin: 0;
+  font: 400 clamp(26px, 3vw, 38px)/1.1 var(--serif);
+}
+@media (max-width: 760px) {
+  .about-feat {
+    grid-template-columns: 1fr;
+  }
+  .about-feat article {
+    min-height: 380px;
+  }
+}
+
+/* calculator: four simple kitchen sizes instead of 19 measurements (1 Dec 2026) */
+.calc-sizes4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.calc-size {
+  position: relative;
+  cursor: pointer;
+}
+.calc-size input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.calc-size span {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  height: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.calc-size b {
+  font: 600 15px/1.2 var(--ui);
+}
+.calc-size small {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--muted);
+  font-family: var(--ui);
+}
+.calc-size input:checked + span {
+  border-color: #1a73e8;
+  box-shadow: 0 8px 22px rgba(26, 115, 232, 0.15);
+}
+.calc-size input:checked + span::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1a73e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+  animation: tickPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.calc-size input:focus-visible + span {
+  outline: 2px solid #1a73e8;
+  outline-offset: 2px;
+}
+@media (max-width: 860px) {
+  .calc-sizes4 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* films: the quotation button sits under the title on computers, under the cards on phones */
+.film-cta-top {
+  margin-top: 18px;
+}
+@media (min-width: 760px) {
+  .films .sec-cta {
+    display: none;
+  }
+}
+@media (max-width: 759px) {
+  .film-cta-top {
+    display: none !important;
+  }
+}
+
+/* ---------- Small premium call-to-action (1 Dec 2026) ----------
+   Same size family as the header button: a slim HUB-red pill with sentence-case text and the
+   arrow in its own cream circle (the "icon in a box" pattern of premium sites). Depth is quiet:
+   a 1 px light edge on top, a soft red-tinted shadow underneath, and on hover the arrow circle
+   nudges right while a thin sheen crosses the button. */
+.cta-sm {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: 48px;
+  padding: 0 6px 0 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #c40a0a 0%, #a80000 100%);
+  color: #fff;
+  font: 600 14.5px/1 var(--ui);
+  letter-spacing: 0.01em;
+  text-transform: none;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+    0 1px 2px rgba(60, 0, 0, 0.25),
+    0 12px 28px -10px rgba(184, 0, 0, 0.55);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+.cta-sm::after {
+  /* the sheen */
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 30%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: skewX(-18deg) translateX(0);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cta-sm i {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #f6efe6;
+  box-shadow: 0 1px 2px rgba(60, 0, 0, 0.25);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cta-sm i::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: #a80000;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+@media (hover: hover) {
+  .cta-sm:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.26),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+      0 2px 4px rgba(60, 0, 0, 0.25),
+      0 18px 36px -12px rgba(184, 0, 0, 0.6);
+  }
+  .cta-sm:hover::after {
+    transform: skewX(-18deg) translateX(520%);
+  }
+  .cta-sm:hover i {
+    transform: translateX(3px);
+  }
+}
+.cta-sm:focus-visible {
+  outline: 2px solid #c8a848;
+  outline-offset: 3px;
+}
+/* on the dark film and modules sections, a hairline gold ring keeps it crisp */
+.films .cta-sm,
+#modules .cta-sm {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+    0 0 0 1px rgba(200, 168, 72, 0.28),
+    0 14px 30px -12px rgba(0, 0, 0, 0.7);
+}
+.film-cta-top {
+  margin-top: 18px;
+}
+.sec-cta {
+  margin-top: 22px;
+}
+@media (max-width: 759px) {
+  .cta-sm {
+    height: 46px;
+    font-size: 14px;
+    gap: 12px;
+  }
+  .cta-sm i {
+    width: 34px;
+    height: 34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta-sm,
+  .cta-sm::after,
+  .cta-sm i {
+    transition: none;
+  }
+}
+
+/* ---------- Header button: "Get free consultation", refined like the section buttons (1 Dec 2026) ---------- */
+.nav .inq {
+  height: 40px;
+  padding: 0 16px 0 18px;
+  gap: 10px;
+  background: linear-gradient(180deg, #c40a0a 0%, #a80000 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+    0 1px 2px rgba(60, 0, 0, 0.3),
+    0 10px 24px -10px rgba(184, 0, 0, 0.6);
+  font: 600 13px/1 var(--ui);
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+.nav .inq:hover {
+  background: linear-gradient(180deg, #cf1212 0%, #b00000 100%);
+}
+.nav .inq::after {
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+}
+@media (min-width: 760px) {
+  .nav .inq {
+    letter-spacing: 0.01em;
+  }
+}
+@media (max-width: 759px) {
+  .nav .inq {
+    height: 36px;
+    padding: 0 13px;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 360px) {
+  .nav .inq {
+    padding: 0 10px;
+    font-size: 11px;
+  }
+}
+
+/* the hero's "Book free consultation": the room captions sit over it but must not catch taps */
+.unit {
+  pointer-events: none;
+}
+.hero-l {
+  z-index: 3;
+}
+/* phones: menu and logo on the left, the longer button on the right, so they never touch */
+@media (max-width: 759px) {
+  .nav {
+    grid-template-columns: auto auto 1fr;
+    column-gap: 14px;
+    padding-left: 14px;
+  }
+  .nav .logo {
+    justify-self: start;
+  }
+}
+
+/* ---------- Launch pass (1 Dec 2026): small text meets WCAG AA contrast (4.5:1) ---------- */
+:root {
+  --muted: #6b6159;
+  --gold: #886834;
+}
+footer .foot-base span,
+footer .foot-base a,
+#form .form-foot .small,
+.dark .chap-head span,
+section.dark .chap-head span {
+  color: rgba(243, 236, 226, 0.66);
+}
+#proc .pstep .day {
+  color: #8a6a36;
+}
+.places button {
+  color: #857c74;
+}
+.places button[aria-current="true"],
+.places button:hover {
+  color: var(--ink);
+}
+
+/* ---------- Walkthrough with a mouse or trackpad: free scrolling (1 Dec 2026) ----------
+   The walkthrough's three stops pulled a short mouse-wheel scroll back to the stop before it, so the
+   page seemed to move by itself. With a mouse or trackpad the walkthrough now follows the wheel freely,
+   frame by frame; snapping starts again at the section after it. Phones keep the swipe stops. */
+@media (min-width: 760px) and (hover: hover) and (pointer: fine) {
+  html:has(#walk) #walk {
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+  }
+  html:has(#walk) #walk .walk-stop {
+    scroll-snap-align: none !important;
+  }
+}
+/* computers with a mouse or trackpad: site.js moves one section per wheel gesture, so CSS snapping is off */
+html.pager,
+html.pager body {
+  scroll-snap-type: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* ===== 3 Dec 2026: design visualisation images ===== */
+/* small label on AI design visualisations, so they never read as client projects */
+.viz-tag { position: absolute; right: 14px; bottom: 14px; z-index: 3; padding: 5px 10px; border-radius: 999px; background: rgba(20,14,10,.55); color: #f3ece2; font: 600 11px/1 Manrope, sans-serif; letter-spacing: .02em; pointer-events: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.viz-note { color: var(--muted); font-size: 13px; margin-top: 16px; }
+.t3-m .viz-tag { top: 12px; bottom: auto; right: 12px; }
+
+/* ---------- Phones: the quote video keeps its own 9:16 shape on every screen size (4 Dec 2026) ----------
+   It was stretched to the full screen height, so on taller phones the sides were cropped
+   and the price text was cut. Now it is as large as fits below the menu bar, never cropped. */
+@media (max-width: 860px) {
+  html:has(#walk) #visit > .side.reel,
+  .req-reel .side.reel {
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: 9 / 16;
+    width: min(100%, calc((100svh - 136px) * 0.5625));
+    justify-self: center;
+    scroll-margin-top: 92px;
+  }
+  .req-reel .side.reel video { object-fit: cover; }
+}
+/* narrow phones: the calculator card inside the video stays inside its frame */
+@media (max-width: 380px) {
+  .reel-calc { left: 10px; right: 10px; bottom: 10px; padding: 12px; gap: 10px; }
+  .reel-calc b { font-size: 15px; }
+  .reel-calc span { font-size: 12px; }
+  .reel-calc .btn { min-height: 44px; padding-inline: 12px; letter-spacing: 0.08em; font-size: 11px; }
+}
+/* phones: clear space above the quote video, so the end of the 34-day section never shows behind or under it */
+@media (max-width: 860px) {
+  html:has(#walk) #visit { margin-top: 104px !important; }
+  html:has(#walk) #how { padding-bottom: 32px; }
+}
+
+/* Offer pop-up: single offer (e.g. Black Friday, flat 25% off), 5 Dec 2026 */
+.dv-deal.dv-solo {
+  grid-template-columns: 1fr !important;
+  justify-items: center;
+}
+.dv-solo .dv-col {
+  gap: 6px;
+  padding: 0 !important;
+}
+.dv-solo .dv-lbl {
+  min-height: 0;
+  font-size: 11px !important;
+  letter-spacing: 0.32em !important;
+  padding-left: 0.32em;
+}
+.dv-solo .dv-num {
+  font-size: 64px !important;
+  font-weight: 300 !important;
+  gap: 8px;
+}
+.dv-solo .dv-num em {
+  font-size: 22px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.12em;
+}
+@media (max-width: 760px) {
+  .dv-solo .dv-num {
+    font-size: 52px !important;
+  }
+  .dv-solo .dv-num em {
+    font-size: 18px !important;
+  }
+}
+
+/* Offer pop-up: validity line under the offer, and kitchen photo framing, 8 Dec 2026 */
+.dv-valid {
+  margin: 10px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.dv-img img {
+  object-position: 30% 55%;
+}
+/* After the offer ends: the form alone, one column */
+.hpop-card.dv.dv-plain {
+  grid-template-columns: 1fr !important;
+  width: min(460px, 100%) !important;
+}
+
+/* Offer band: black with a touch of HUB red (8 Dec 2026) */
+.hpop-card.dv .dv-top {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 90% at 100% 0%, rgba(184, 0, 0, 0.55) 0%, rgba(184, 0, 0, 0) 70%),
+    radial-gradient(55% 70% at 0% 100%, rgba(184, 0, 0, 0.22) 0%, rgba(184, 0, 0, 0) 70%),
+    #111111 !important;
+  border-bottom: 3px solid #b80000 !important;
+}
+.hpop-card.dv .dv-top::before {
+  /* fine diagonal sheen, very subtle */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 14px);
+  pointer-events: none;
+}
+.hpop-card.dv .dv-top > * {
+  position: relative;
+}
+.hpop-card.dv .dv-eyebrow {
+  margin-bottom: 14px;
+}
+.hpop-card.dv .dv-eyebrow span {
+  background: #b80000;
+  color: #ffffff;
+  padding: 8px 14px 8px calc(14px + 0.36em);
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(184, 0, 0, 0.45);
+}
+.hpop-card.dv .dv-eyebrow i {
+  width: 36px;
+  background: linear-gradient(90deg, rgba(184, 0, 0, 0), #e0342b);
+}
+.hpop-card.dv .dv-eyebrow i:last-child {
+  background: linear-gradient(90deg, #e0342b, rgba(184, 0, 0, 0));
+}
+.hpop-card.dv .dv-lbl {
+  color: rgba(255, 255, 255, 0.62) !important;
+}
+.hpop-card.dv .dv-num em {
+  color: #ff4a3d;
+  font-weight: 700 !important;
+}
+.hpop-card.dv .dv-valid {
+  color: rgba(255, 255, 255, 0.72);
+  opacity: 1;
+}
+
+/* Phones: a bigger invisible touch area around the logo, breadcrumb and direction links (the look is unchanged) */
+@media (max-width: 759px) {
+  .logo, .crumbs a { position: relative; }
+  .logo::after { content: ""; position: absolute; inset: -14px -12px; }
+  .crumbs a::after { content: ""; position: absolute; inset: -12px -4px; }
 }

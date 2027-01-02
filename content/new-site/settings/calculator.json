@@ -1,0 +1,431 @@
+{
+  "note": "Starting estimates in ₹ lakh, before 18% GST. Prices as of November 2026. Calibrated so a typical home lands inside HUB's published ranges (prices.json). HUB to confirm before launch.",
+  "minimumLakh": 4,
+  "spread": 1.2,
+  "homes": [
+    {
+      "id": "2bhk",
+      "label": "2 BHK",
+      "small": "Below 1,000 sq ft",
+      "large": "1,000 sq ft and above",
+      "factor": 1.0,
+      "rooms": {
+        "living": 1,
+        "kitchen": 1,
+        "bedroom": 2,
+        "dining": 1
+      },
+      "img": "/assets/calc/home-2bhk.webp",
+      "line": "Living, dining, kitchen and 2 bedrooms"
+    },
+    {
+      "id": "3bhk",
+      "label": "3 BHK",
+      "small": "Below 1,500 sq ft",
+      "large": "1,500 sq ft and above",
+      "factor": 1.15,
+      "rooms": {
+        "living": 1,
+        "kitchen": 1,
+        "bedroom": 3,
+        "dining": 1
+      },
+      "img": "/assets/calc/home-3bhk.webp",
+      "line": "Living, dining, kitchen and 3 bedrooms"
+    },
+    {
+      "id": "4bhk",
+      "label": "4 BHK or villa",
+      "small": "Below 2,500 sq ft",
+      "large": "2,500 sq ft and above",
+      "factor": 1.3,
+      "rooms": {
+        "living": 1,
+        "kitchen": 1,
+        "bedroom": 4,
+        "dining": 1,
+        "pooja": 1
+      },
+      "img": "/assets/calc/home-4bhk.webp",
+      "line": "Living, dining, kitchen, 4 bedrooms and pooja"
+    }
+  ],
+  "largeFactor": 1.12,
+  "rooms": [
+    {
+      "id": "living",
+      "label": "Living room",
+      "covers": "TV unit and storage",
+      "max": 2,
+      "img": "/assets/calc/room-living.webp"
+    },
+    {
+      "id": "kitchen",
+      "label": "Kitchen",
+      "covers": "Modular base and wall units",
+      "max": 2,
+      "img": "/assets/calc/room-kitchen.webp"
+    },
+    {
+      "id": "bedroom",
+      "label": "Bedroom",
+      "covers": "Wardrobe with loft",
+      "max": 5,
+      "img": "/assets/calc/room-bedroom.webp"
+    },
+    {
+      "id": "dining",
+      "label": "Dining",
+      "covers": "Crockery unit",
+      "max": 1,
+      "img": "/assets/calc/room-dining.webp"
+    },
+    {
+      "id": "pooja",
+      "label": "Pooja unit",
+      "covers": "Pooja unit",
+      "max": 1,
+      "img": "/assets/calc/room-pooja.webp"
+    },
+    {
+      "id": "study",
+      "label": "Study",
+      "covers": "Study table and storage",
+      "max": 2,
+      "img": "/assets/calc/room-study.webp"
+    },
+    {
+      "id": "foyer",
+      "label": "Foyer",
+      "covers": "Shoe and entry storage",
+      "max": 1,
+      "img": "/assets/calc/room-foyer.webp"
+    }
+  ],
+  "packages": [
+    {
+      "id": "essential",
+      "label": "Essential",
+      "line": "Laminate finishes. Kitchen, wardrobes and the storage you need.",
+      "points": [
+        "Laminate shutters",
+        "Soft-close hinges and channels",
+        "Water-resistant boards in wet areas"
+      ],
+      "prices": {
+        "living": 0.45,
+        "kitchen": 1.8,
+        "bedroom": 1.1,
+        "dining": 0.35,
+        "pooja": 0.25,
+        "study": 0.3,
+        "foyer": 0.25
+      }
+    },
+    {
+      "id": "premium",
+      "label": "Premium",
+      "line": "Full home: adds false ceiling, lighting and painting to every room you pick.",
+      "points": [
+        "Everything in Essential",
+        "False ceiling and lighting",
+        "Painting in the rooms you pick"
+      ],
+      "prices": {
+        "living": 1.3,
+        "kitchen": 3.0,
+        "bedroom": 1.9,
+        "dining": 0.8,
+        "pooja": 0.45,
+        "study": 0.6,
+        "foyer": 0.4
+      }
+    },
+    {
+      "id": "luxe",
+      "label": "Luxe",
+      "line": "Acrylic, PU, veneer or lacquered glass, with premium hardware.",
+      "points": [
+        "Everything in Premium",
+        "Acrylic, PU, veneer or glass shutters",
+        "Premium hardware and accessories"
+      ],
+      "prices": {
+        "living": 2.0,
+        "kitchen": 4.5,
+        "bedroom": 2.9,
+        "dining": 1.2,
+        "pooja": 0.7,
+        "study": 0.9,
+        "foyer": 0.6
+      }
+    }
+  ],
+  "kitchen": {
+    "note": "Kitchen = Kitchen price of the finish's package x layout x size. Factors are starting points: HUB to confirm.",
+    "layouts": [
+      {
+        "id": "l",
+        "label": "L-shaped",
+        "line": "Two walls meeting at a corner",
+        "factor": 1.0,
+        "img": "/assets/calc/kitchen-l-shaped.webp"
+      },
+      {
+        "id": "straight",
+        "label": "Straight",
+        "line": "All units on one wall",
+        "factor": 0.8,
+        "img": "/assets/calc/kitchen-straight.webp"
+      },
+      {
+        "id": "u",
+        "label": "U-shaped",
+        "line": "Three walls",
+        "factor": 1.3,
+        "img": "/assets/calc/kitchen-u-shaped.webp"
+      },
+      {
+        "id": "parallel",
+        "label": "Parallel",
+        "line": "Two facing counters",
+        "factor": 1.15,
+        "img": "/assets/calc/kitchen-parallel.webp"
+      },
+      {
+        "id": "island",
+        "label": "With island",
+        "line": "A counter in the middle",
+        "factor": 1.5,
+        "img": "/assets/calc/kitchen-island.webp"
+      }
+    ],
+    "sizes": [
+      {
+        "id": "compact",
+        "label": "Compact",
+        "line": "Up to about 8 × 9 ft",
+        "factor": 0.8
+      },
+      {
+        "id": "standard",
+        "label": "Standard",
+        "line": "About 10 × 10 ft",
+        "factor": 1.0
+      },
+      {
+        "id": "large",
+        "label": "Large",
+        "line": "12 × 12 ft or more",
+        "factor": 1.3
+      },
+      {
+        "id": "unsure",
+        "label": "Not sure",
+        "line": "Your designer measures it",
+        "factor": 1.0
+      }
+    ],
+    "units": [
+      {
+        "id": "loft",
+        "label": "Loft",
+        "img": "/assets/calc/unit-loft.webp",
+        "line": "Storage above the wall units"
+      },
+      {
+        "id": "wall",
+        "label": "Wall units",
+        "img": "/assets/calc/unit-wall.webp",
+        "line": "Cabinets above the counter"
+      },
+      {
+        "id": "base",
+        "label": "Bottom cabinets",
+        "img": "/assets/calc/unit-base.webp",
+        "line": "Drawers and cabinets under the counter"
+      },
+      {
+        "id": "tall",
+        "label": "Tall or pantry units",
+        "img": "/assets/calc/unit-tall.webp",
+        "line": "Floor-to-ceiling pantry storage"
+      }
+    ]
+  },
+  "wardrobe": {
+    "note": "Wardrobe = Bedroom price of the finish's package (a wardrobe with loft) x door type x height. Factors are starting points: HUB to confirm.",
+    "types": [
+      {
+        "id": "sliding",
+        "label": "Sliding",
+        "line": "",
+        "factor": 1.15,
+        "img": "/assets/calc/wardrobe-sliding.webp",
+        "points": [
+          "Doors glide on a metal rail and save floor space",
+          "Suits compact and modern rooms"
+        ]
+      },
+      {
+        "id": "hinged",
+        "label": "Hinged (swing)",
+        "line": "",
+        "factor": 1.0,
+        "img": "/assets/calc/wardrobe-hinged.webp",
+        "points": [
+          "Doors open outward for full access to every shelf",
+          "A timeless, budget-friendly choice for any home"
+        ]
+      },
+      {
+        "id": "walkin",
+        "label": "Walk-in",
+        "line": "",
+        "factor": 2.2,
+        "img": "/assets/calc/wardrobe-walk-in.webp",
+        "points": [
+          "Open shelves, hanging and drawers in a room of its own",
+          "Best with a spare room or a large bedroom"
+        ]
+      }
+    ],
+    "heights": [
+      {
+        "id": "6",
+        "label": "6 ft",
+        "factor": 0.85
+      },
+      {
+        "id": "7",
+        "label": "7 ft",
+        "factor": 0.92
+      },
+      {
+        "id": "8",
+        "label": "8 ft",
+        "factor": 1.0
+      },
+      {
+        "id": "9",
+        "label": "9 ft",
+        "factor": 1.1
+      },
+      {
+        "id": "10",
+        "label": "10 ft",
+        "factor": 1.2
+      }
+    ]
+  },
+  "others": [
+    {
+      "id": "study",
+      "label": "Study unit",
+      "img": "/assets/calc/unit-study.webp",
+      "line": "Desk with shelves and storage"
+    },
+    {
+      "id": "tv",
+      "label": "TV unit",
+      "img": "/assets/calc/unit-tv.webp",
+      "line": "Wall panel, storage and lighting"
+    },
+    {
+      "id": "crockery",
+      "label": "Crockery unit",
+      "img": "/assets/calc/unit-crockery.webp",
+      "line": "Display shelves and closed storage"
+    },
+    {
+      "id": "dressing",
+      "label": "Dressing unit",
+      "img": "/assets/calc/unit-dressing.webp",
+      "line": "Mirror, drawers and a seat"
+    }
+  ],
+  "materials": {
+    "note": "Board factors are starting points: HUB to confirm.",
+    "boards": [
+      {
+        "id": "mr",
+        "label": "MR",
+        "line": "",
+        "factor": 1.0,
+        "img": "/assets/calc/board-mr.webp",
+        "points": [
+          "Moisture-resistant plywood",
+          "Budget-friendly"
+        ]
+      },
+      {
+        "id": "hdhmr",
+        "label": "HDHMR",
+        "line": "",
+        "factor": 1.05,
+        "img": "/assets/calc/board-hdhmr.webp",
+        "points": [
+          "High-density, high moisture-resistant board",
+          "Mid-range"
+        ]
+      },
+      {
+        "id": "bwr",
+        "label": "BWR",
+        "line": "",
+        "factor": 1.1,
+        "img": "/assets/calc/board-bwr.webp",
+        "points": [
+          "Boiling-water-resistant plywood",
+          "Premium"
+        ]
+      },
+      {
+        "id": "bwp",
+        "label": "BWP",
+        "line": "",
+        "factor": 1.15,
+        "img": "/assets/calc/board-bwp.webp",
+        "points": [
+          "Boiling-water-proof plywood",
+          "Premium, best for kitchens and wet areas"
+        ]
+      }
+    ],
+    "finishes": [
+      {
+        "id": "laminate",
+        "label": "Laminate",
+        "line": "",
+        "pack": "essential",
+        "img": "/assets/calc/finish-laminate.webp",
+        "points": [
+          "Durable and easy to clean",
+          "Budget-friendly, many colours and textures"
+        ]
+      },
+      {
+        "id": "membrane",
+        "label": "Membrane",
+        "line": "",
+        "pack": "premium",
+        "img": "/assets/calc/finish-membrane.webp",
+        "points": [
+          "Seamless, moulded look with no edge lines",
+          "Affordable luxury"
+        ]
+      },
+      {
+        "id": "acrylic",
+        "label": "Acrylic",
+        "line": "",
+        "pack": "luxe",
+        "img": "/assets/calc/finish-acrylic.webp",
+        "points": [
+          "High-gloss, mirror-like shine",
+          "Premium look"
+        ]
+      }
+    ]
+  }
+}

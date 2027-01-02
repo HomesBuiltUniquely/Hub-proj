@@ -93,9 +93,10 @@
   const canvas = $("#film");
   const context = canvas.getContext("2d", { alpha: false });
   const isPhone = innerWidth < 760;
-  const FRAME_FOLDER = isPhone ? "assets/film-m/" : "assets/film/";
+  const FRAME_FOLDER = isPhone ? "/assets/film-m/" : "/assets/film/"; // absolute, so it works at any page address
   const FRAME_COUNT = isPhone ? 108 : 162;
-  const frameUrl = (index) => FRAME_FOLDER + String(index).padStart(3, "0") + ".webp";
+  // ?v=2: sharper upright phone frames (26 Nov 2026); the number makes phones fetch the new files
+  const frameUrl = (index) => FRAME_FOLDER + String(index).padStart(3, "0") + ".webp?v=2";
 
   const frames = new Array(FRAME_COUNT); // Image objects
   const ready = new Uint8Array(FRAME_COUNT); // 1 when that frame has loaded
@@ -119,7 +120,7 @@
   let loadingNow = 0;
 
   function loadMoreFrames() {
-    while (loadingNow < 4 && queuePosition < loadQueue.length) {
+    while (loadingNow < 6 && queuePosition < loadQueue.length) {
       const index = loadQueue[queuePosition++];
       if (frames[index]) continue;
       const image = new Image();
@@ -214,7 +215,8 @@
   }
 
   function tick() {
-    currentFrame += (targetFrame - currentFrame) * 0.16;
+    // Phones play a little slower so each swipe shows its part of the film (the gate opening, then each room).
+    currentFrame += (targetFrame - currentFrame) * (isPhone ? 0.075 : 0.16);
     if (Math.abs(targetFrame - currentFrame) < 0.05) currentFrame = targetFrame;
 
     const frame = Math.round(currentFrame);
@@ -253,6 +255,7 @@
   const saveData = navigator.connection && navigator.connection.saveData;
   if (reduceMotion || saveData) {
     walk.style.height = "100vh";
+    walk.querySelectorAll(".walk-stop").forEach((stop) => stop.remove());
   } else {
     addEventListener(
       "scroll",
@@ -551,6 +554,7 @@
     const dots = $("#cfDots");
     fcs.forEach(() => dots.appendChild(document.createElement("i")));
     function layCF(off = 0) {
+      if (!Number.isFinite(off)) off = 0; // a drag measured before the cards have a width gives NaN
       const narrow = innerWidth < 700;
       fcs.forEach((c, i) => {
         let d = i - fIdx - off;
@@ -666,10 +670,11 @@
   /* ---------- 8. Experience-centre map ----------
      Rough positions of the three centres on the drawn map. */
   const PL = [
-    { n: "HBR Layout", x: 340, y: 170, img: "assets/m/p_lobby.webp" },
-    { n: "JP Nagar", x: 230, y: 420, img: "assets/m/p_kitchen.webp" },
-    { n: "Sarjapur Road", x: 450, y: 430, img: "assets/m/p_kl.webp" },
+    { n: "HBR Layout", x: 340, y: 170, img: "/assets/m/p_lobby.webp", q: "HUB+Interior+HBR+Layout+Bengaluru" },
+    { n: "JP Nagar", x: 230, y: 420, img: "/assets/m/p_kitchen.webp", q: "HUB+Interior+JP+Nagar+Bengaluru" },
+    { n: "Sarjapur Road", x: 450, y: 430, img: "/assets/m/p_kl.webp", q: "HUB+Interior+Sarjapur+Road+Bengaluru" },
   ];
+  const pdir = $("#pdir");
   const svg = $("#map svg"),
     peek = $("#peek"),
     pimg = peek.querySelector("img"),
@@ -678,7 +683,7 @@
     const g = document.createElementNS(NS, "g");
     g.setAttribute("class", "pin");
     g.setAttribute("transform", `translate(${p.x} ${p.y})`);
-    g.innerHTML = `<circle class="halo" r="14"/><circle class="dot" r="4.5"/><text x="12" y="4">${p.n}</text>`;
+    g.innerHTML = `<circle class="halo" r="14"/><circle class="dot" r="4.5"/><text x="20" y="4">${p.n}</text>`;
     svg.appendChild(g);
     return g;
   });
@@ -687,6 +692,10 @@
     pins.forEach((g, j) => g.classList.toggle("on", j === i));
     const p = PL[i];
     pimg.src = p.img;
+    if (pdir) {
+      pdir.href = "https://www.google.com/maps/dir/?api=1&destination=" + p.q;
+      pdir.setAttribute("aria-label", "Directions to HUB Interior, " + p.n);
+    }
     peek.style.left = Math.min(58, Math.max(2, p.x / 6 - 44)) + "%";
     peek.style.top = Math.min(64, Math.max(2, p.y / 6 - 38)) + "%";
     peek.classList.add("on");

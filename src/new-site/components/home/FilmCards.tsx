@@ -5,14 +5,12 @@ import { getFilms } from "@/new-site/lib/settings";
 export function FilmCards() {
   return (
     <>
-      {getFilms().map((film, i) => (
+      {getFilms().map((film) => (
         <article className="fcard" data-poster={film.poster} data-full={film.file} key={film.file}>
           <video src={film.preview ?? film.file} poster={film.poster} muted loop playsInline preload="none" />
           <div className="fblur" />
           <div className="ftxt">
-            <span className="eyebrow">
-              Film {String(i + 1).padStart(2, "0")} · {film.label}
-            </span>
+            {/* No "Film 01 · label" line: one title, one short line and the button are enough (25 Nov 2026). */}
             <h3>{film.title}</h3>
             <p>{film.line}</p>
             <button className="watch" type="button">

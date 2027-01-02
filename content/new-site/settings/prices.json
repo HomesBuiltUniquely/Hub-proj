@@ -1,9 +1,8 @@
 {
   "note": "Indicative ranges, before 18% GST. Prices as of November 2026. Your final quote depends on measurements, scope and finishes. Minimum project value ₹4 lakh.",
   "homes": [
-    { "home": "1BHK", "essential": "₹4–6 lakh", "premium": "₹6–8 lakh", "luxe": "₹8 lakh+" },
     { "home": "2BHK", "essential": "₹4–7 lakh", "premium": "₹7–11 lakh", "luxe": "₹11–16 lakh+" },
-    { "home": "3BHK", "essential": "₹7–10 lakh", "premium": "₹10–16 lakh", "luxe": "₹16–28 lakh+" },
+    { "home": "3BHK", "essential": "₹6–10 lakh", "premium": "₹10–16 lakh", "luxe": "₹16–28 lakh+" },
     { "home": "4BHK and villas", "essential": "₹12–18 lakh", "premium": "₹18–30 lakh", "luxe": "₹30 lakh+" }
   ],
   "kitchen": { "essential": "₹1.8–3 lakh", "premium": "₹3–4.5 lakh", "luxe": "₹4.5–7 lakh+" },
@@ -26,7 +25,7 @@
   "pages": {
     "fullHome": {
       "heading": "Full-home interior cost in Bengaluru",
-      "lead": "Full-home interiors in Bengaluru with HUB start at ₹4 lakh. Most 2BHK homes fall between ₹4 lakh and ₹16 lakh, and most 3BHK homes between ₹7 lakh and ₹28 lakh, depending on scope and finish."
+      "lead": "Full-home interiors in Bengaluru with HUB start at ₹4 lakh. Most 2BHK homes fall between ₹4 lakh and ₹16 lakh, and most 3BHK homes between ₹6 lakh and ₹28 lakh, depending on scope and finish."
     },
     "kitchen": {
       "heading": "Modular kitchen price in Bengaluru",

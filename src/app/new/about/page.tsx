@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <JsonLd data={{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hubinterior.com/"}, {"@type": "ListItem", "position": 2, "name": "About", "item": "https://hubinterior.com/about/"}]}} />
+      <JsonLd data={{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hubinterior.com/"}, {"@type": "ListItem", "position": 2, "name": "About", "item": "https://hubinterior.com/new/about/"}]}} />
       <main id="top">
   <section className="phero2" style={{minHeight: 'min(78vh,760px)'}}>
     <div className="ph-img"><video data-autoplay data-src="/assets/v/hub-uniquely-built-film.mp4" data-poster="/assets/v/hub-uniquely-built-poster.jpg" muted loop playsInline preload="none" aria-label="HUB Interior brand film: Homes uniquely built" /></div><div className="ph-shade" />
@@ -31,14 +31,30 @@ export default function Page() {
       <h1>About <em>HUB Interior</em></h1>
       <div className="ctas"><a className="btn btn-red" href="/new/projects/">See our homes <i /></a><a className="btn" href="/new/experience-centres/">Visit us</a></div></div>
   </section>
-  <div className="wrap" style={{paddingTop: 72}}>
+  <div className="wrap" style={{paddingTop: 32}}>
     <div className="body"><aside /><div className="prose"><p className="answer-lead">HUB Interior is a Bengaluru (Bangalore) interior design company that has designed more than 5,000 homes since 2019. We design <strong>in 3D</strong>, build in our own factory and deliver in <strong>34 days*</strong> with a <strong>15-year warranty</strong> and <strong>zero-cost EMI</strong>, from experience centres in <strong>HBR Layout, JP Nagar and Sarjapur Road</strong>.</p></div></div>
     <div className="facts" role="list">
       <div role="listitem"><b>34</b><span>Day delivery*</span></div>
       <div role="listitem"><b>15<sup>yrs</sup></b><span>Warranty</span></div>
       <div role="listitem"><b>0<sup>₹</sup></b><span>Zero-cost EMI</span></div>
       <div role="listitem"><b>3</b><span>Experience centres in Bengaluru</span></div>
-    </div><div className="body"><aside /><article className="prose"><h2>Who we are</h2><p><strong>HUB Interior is a full-home interior design company in Bengaluru, founded in 2019 as Homes Under Budget.</strong> We design and build tailor-made interiors, from modular kitchens to luxury villas, around how each family lives.</p>
+    </div>
+  </div>
+  {/* Moved from the home page (1 Dec 2026): the brand film and the two highlight pictures */}
+  <section className="film-why" id="why" aria-labelledby="whyH">
+    <div className="wrap fw-in">
+      <div className="fw-txt"><span className="eyebrow">Our story</span><h2 className="h2 why-h" id="whyH"><span>Why</span><img src="/assets/img/tagline_dark.webp" alt="homes uniquely built" width={1400} height={163} /></h2>
+        <p className="lead">Most homes in India are furnished from the same catalogue. We think a home should be built around the people who live in it: how you cook, rest, work and gather.</p></div>
+      <figure className="fw-vid"><video src="/assets/v/hub-uniquely-built-film.mp4" poster="/assets/v/hub-uniquely-built-poster.jpg" playsInline preload="none" controls aria-label="HUB Interior brand film: Homes uniquely built" /></figure>
+    </div>
+  </section>
+  <section className="wrap about-feat" aria-label="HUB highlights">
+    <article><img src="/assets/photos/kitchen-walnut-sunlit-pendant-1600.webp" srcSet="/assets/photos/kitchen-walnut-sunlit-pendant-800.webp 800w, /assets/photos/kitchen-walnut-sunlit-pendant-1600.webp 1600w" sizes="(max-width:760px) 100vw, 50vw" width={1600} height={2867} alt="Handleless kitchen with walnut base units, a lit open shelf and a globe pendant in evening sun" loading="lazy" decoding="async" />
+      <div className="txt"><span className="eyebrow">Full-home interiors</span><h2>Move in <em>34 days*</em> after sign-off</h2></div></article>
+    <article><img src="/assets/photos/white-kitchen-curved-island-stools-1600.webp" srcSet="/assets/photos/white-kitchen-curved-island-stools-800.webp 800w, /assets/photos/white-kitchen-curved-island-stools-1600.webp 1600w" sizes="(max-width:760px) 100vw, 50vw" width={2400} height={1340} alt="White kitchen with a curved island and bar stools" loading="lazy" decoding="async" />
+      <div className="txt"><span className="eyebrow">Modular kitchens</span><h2>Kitchens planned around how you <em>cook</em></h2><a className="btn" href="/new/rooms/modular-kitchen/">Explore kitchens <i /></a></div></article>
+  </section>
+  <div className="wrap"><div className="body"><aside /><article className="prose"><h2>Who we are</h2><p><strong>HUB Interior is a full-home interior design company in Bengaluru, founded in 2019 as Homes Under Budget.</strong> We design and build tailor-made interiors, from modular kitchens to luxury villas, around how each family lives.</p>
         <p>Every home is planned in 3D, made in our own factory and installed by our own team. We deliver in 34 days*, give a 15-year warranty and offer zero-cost EMI. HUB has designed more than 5,000 homes with a team of 60+ designers.</p>
         <h2>Our journey</h2><table><tbody><tr><th>Year</th><th>Milestone</th></tr><tr><td><strong>2019</strong></td><td><strong>First experience centre.</strong> Our story began with our first experience centre in Banaswadi.</td></tr><tr><td><strong>2020</strong></td><td><strong>Insta Home.</strong> Introduced Insta Home, making interiors quicker and more accessible.</td></tr><tr><td><strong>2021</strong></td><td><strong>HUB Store.</strong> Launched the HUB Store: curated products and solutions under one roof.</td></tr><tr><td><strong>2022</strong></td><td><strong>Sarjapur.</strong> Opened our second experience centre, on Sarjapur Road.</td></tr><tr><td><strong>2023</strong></td><td><strong>Hubster ERP &amp; HUB for Business.</strong> Launched our in-house ERP, Hubster, and HUB for Business for B2B clients.</td></tr><tr><td><strong>2024</strong></td><td><strong>34-day Fast Track.</strong> Introduced 34-day Fast Track Interiors and moved to a larger experience centre in HBR Layout.</td></tr><tr><td><strong>2025</strong></td><td><strong>HUB Interior.</strong> Rebranded from Homes Under Budget to HUB Interior and opened our JP Nagar experience centre.</td></tr></tbody></table>
         <h2>Mission</h2><p>To make interiors stress-free, on time and truly personal, by combining creativity, precision and customer-first service at every step.</p>

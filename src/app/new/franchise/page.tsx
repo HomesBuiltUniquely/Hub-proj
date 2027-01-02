@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <JsonLd data={{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hubinterior.com/"}, {"@type": "ListItem", "position": 2, "name": "Franchise", "item": "https://hubinterior.com/franchise/"}]}} />
+      <JsonLd data={{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hubinterior.com/"}, {"@type": "ListItem", "position": 2, "name": "Franchise", "item": "https://hubinterior.com/new/franchise/"}]}} />
       <main id="top">
   <section className="phero2" style={{minHeight: 'min(78vh,760px)'}}>
     <div className="ph-img"><img src="/assets/photos/hub-interior-office-bengaluru-1600.webp" srcSet="/assets/photos/hub-interior-office-bengaluru-800.webp 800w, /assets/photos/hub-interior-office-bengaluru-1600.webp 1600w, /assets/photos/hub-interior-office-bengaluru-2400.webp 2400w" sizes="100vw" width={2400} height={1500} alt="HUB Interior design studio office in Bengaluru" fetchPriority="high" /></div><div className="ph-shade" />
@@ -31,7 +31,7 @@ export default function Page() {
       <h1>Become a HUB <em>franchise partner</em></h1>
       <div className="ctas"><a className="btn btn-red" href="#franchise-form">Enquire about a franchise <i /></a></div></div>
   </section>
-  <div className="wrap" style={{paddingTop: 72}}>
+  <div className="wrap" style={{paddingTop: 32}}>
     <div className="body"><aside /><div className="prose"><p className="answer-lead">HUB Interior offers two franchise models, FOFO (franchise owned and operated) and FOCO (franchise owned, company operated), backed by our <strong>34-day</strong> Fast Track Interior service and our family of brands.</p></div></div>
     <div className="body"><aside /><article className="prose"><h2>Why partner with HUB?</h2><p><strong>HUB Interior offers a proven interior business model, a family of brands and our 34-day Fast Track Interior service.</strong></p>
         <ul><li>A brand customers already trust in Bengaluru (Bangalore)</li><li>Products for every budget: Homes Under Budget, Hubsolute, Affices (commercial) and Home &amp; Merry</li><li>Our in-house ERP, Hubster, design support and training</li></ul>

@@ -11,7 +11,7 @@ export default function ConsultBand() {
         <div style={{ display: "grid", gap: 18 }}>
           <p>Free consultation. See your rooms in 3D and get a clear quote before work starts.</p>
           <div className="ctas">
-            <a className="btn btn-red" href="/new/experience-centres/#book">
+            <a className="btn btn-red" href="/new/home1/#visit" data-consult="">
               Book a consultation <i></i>
             </a>
           </div>

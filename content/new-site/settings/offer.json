@@ -1,11 +1,21 @@
 {
-  "show": true,
-  "delay": 6000,
-  "image": "/assets/photos/diwali-living-dining-diyas-1600.webp",
-  "eyebrow": "This Diwali",
+  "show": false,
+  "delay": 3000,
+  "every": 180000,
+  "image": "/assets/photos/offer-black-friday-kitchen-1600.webp",
+  "until": "2026-12-31",
+  "eyebrow": "Black Friday Sale",
   "headline": "Book your home interiors",
-  "left": { "label": "Get", "big": "25%", "small": "off" },
-  "right": { "label": "Free furniture worth", "big": "₹2 Lakh" },
+  "left": {
+    "label": "Flat",
+    "big": "25%",
+    "small": "off"
+  },
+  "right": {
+    "label": "",
+    "big": ""
+  },
+  "valid": "Valid till 31 December 2026",
   "terms": "*T&C apply",
   "title": "Fill your details to unlock the offer",
   "note": "By submitting, you agree to our Privacy Policy and Terms & Conditions."

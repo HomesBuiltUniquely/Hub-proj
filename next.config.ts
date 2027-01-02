@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Keep the new site preview out of search results until it launches.
+  async headers() {
+    const noindex = [{ key: "X-Robots-Tag", value: "noindex, follow" }];
+    return ["/new", "/new/:path*"].map((source) => ({ source, headers: noindex }));
+  },
   async redirects() {
     return [
       {

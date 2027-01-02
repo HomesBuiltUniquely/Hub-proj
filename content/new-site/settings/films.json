@@ -1,6 +1,14 @@
 {
   "films": [
     {
+      "file": "/assets/v/hub-latest-home-tour.mp4",
+      "poster": "/assets/v/hub-latest-home-tour.jpg",
+      "label": "Home tour",
+      "title": "A HUB home, room by room",
+      "line": "Our latest home tour, in under a minute.",
+      "preview": "/assets/v/hub-latest-home-tour-preview.mp4"
+    },
+    {
       "file": "/assets/v/hub-brand-film.mp4",
       "poster": "/assets/v/hub-brand-film-poster.jpg",
       "label": "Brand film",

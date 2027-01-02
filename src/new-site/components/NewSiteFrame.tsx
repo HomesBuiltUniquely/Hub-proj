@@ -13,7 +13,7 @@ export default function NewSiteFrame({ children }: { children: React.ReactNode }
     const html = document.documentElement;
     const body = document.body;
     html.lang = "en-IN";
-    html.dataset.root = "";
+    html.dataset.root = "/";
     body.classList.add("hub-new-site");
     body.classList.toggle("page", !isHome);
     return () => {

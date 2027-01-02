@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   title: { absolute: "Interior Design Blog: Ideas & Home Stories | HUB Interior" },
   description:
     "Kitchen layouts, material guides, wardrobe ideas, 2027 design trends and real Bengaluru home stories from the HUB Interior design team.",
-  alternates: { canonical: "/blog/" },
-  openGraph: { title: "Interior Design Blog: Ideas & Home Stories | HUB Interior", url: "/blog/", type: "website" },
+  alternates: { canonical: "/new/blog/" },
+  openGraph: { title: "Interior Design Blog: Ideas & Home Stories | HUB Interior", url: "/new/blog/", type: "website" },
 };
 
 // The blog list. Cards are built from the posts in content/new-site/blog, so a new post appears here by itself.
@@ -23,7 +23,7 @@ export default function BlogIndex() {
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-            { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog/` },
+            { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/new/blog/` },
           ],
         }}
       />
@@ -49,7 +49,7 @@ export default function BlogIndex() {
               const { small } = imageSet(post.cover);
               const size = imageSize(small);
               return (
-                <a className="card" href={`/blog/${post.slug}/`} key={post.slug}>
+                <a className="card" href={`/new/blog/${post.slug}/`} key={post.slug}>
                   <div className="im">
                     <img src={small} sizes="(max-width:760px) 100vw, 33vw" {...size} alt={post.coverAlt} loading="lazy" decoding="async" />
                   </div>

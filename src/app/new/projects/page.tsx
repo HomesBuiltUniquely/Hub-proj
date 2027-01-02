@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <JsonLd data={{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hubinterior.com/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://hubinterior.com/projects/"}]}} />
+      <JsonLd data={{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://hubinterior.com/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://hubinterior.com/new/projects/"}]}} />
       <main id="top">
   <div className="wrap">
     <nav className="crumbs" aria-label="Breadcrumb"><a href="/new/home1/">Home</a><span>/</span>Projects</nav>
