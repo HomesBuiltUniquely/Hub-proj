@@ -73,6 +73,8 @@
     ? `<div class="dv-deal">${leftCol}<div class="dv-mid"><i>+</i></div><div class="dv-col"><span class="dv-lbl">${right.label || ""}</span><strong class="dv-num">${right.big}</strong></div></div>`
     : `<div class="dv-deal dv-solo">${leftCol}</div>`;
 
+  const ny = !expired && OFFER.theme === "new-year"; // the New Year look (see "New Year theme" in site.css)
+  const phone = innerWidth <= 760;
   // All text below comes from OFFER above (never from the visitor), so innerHTML is safe here.
   const box = document.createElement("div");
   box.className = "hpop";
@@ -92,7 +94,6 @@
           ${OFFER.theme === "new-year" ? `<p class="dv-tc">${OFFER.terms}</p>` : ""}
         </div>
         <div class="dv-img"><img src="${root + OFFER.image}" alt="" loading="lazy"><small>${OFFER.terms}</small></div>
-        ${OFFER.theme === "new-year" ? `<button class="dv-go" type="button">Claim 25% off</button>`.replace("25%", left.big || "the offer") : ""}
       </div>`}
       <form class="hpop-f" novalidate>
         <h2 id="popT">${expired ? "Book your free consultation" : OFFER.title}</h2>
@@ -100,16 +101,15 @@
         <input type="hidden" name="source" value="offer pop-up">
         <p class="hp-field"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <input name="name" required maxlength="80" autocomplete="name" placeholder="Name *" aria-label="Name">
+        <input name="pincode" required inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="${ny && phone ? "Pincode *" : "Property pincode (Bengaluru) *"}" aria-label="Property pincode, Bengaluru">
         <div class="dv-ph"><span>+91</span><input name="phone" required type="tel" inputmode="tel" maxlength="14" autocomplete="tel" placeholder="Phone number *" aria-label="Phone number"></div>
-
-        <input name="pincode" required inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="Property pincode (Bengaluru) *" aria-label="Property pincode">
         <fieldset class="hpop-budget"><legend>Your budget *</legend>
           <label><input type="radio" name="budget" value="₹4–6 Lakh" required><span>₹4–6 Lakh</span></label>
           <label><input type="radio" name="budget" value="₹6–8 Lakh"><span>₹6–8 Lakh</span></label>
           <label><input type="radio" name="budget" value="₹8–12 Lakh"><span>₹8–12 Lakh</span></label>
           <label><input type="radio" name="budget" value="₹12 Lakh+"><span>₹12 Lakh+</span></label>
         </fieldset>
-        <button class="btn btn-red" type="submit">Submit</button>
+        <button class="btn btn-red" type="submit">${ny ? `Claim ${left.big} off` : "Submit"}</button>
         <p class="form-status" role="status"></p>
         <small>${OFFER.note}</small>
         <div class="hpop-ok" hidden><b>Booking confirmed</b><span>A HUB designer will call you shortly.</span></div>
@@ -195,7 +195,7 @@
     const active = document.activeElement;
     const typing = active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName) && !box.contains(active);
     if (document.hidden || typing || document.body.classList.contains("menu-open")) return schedule(15000);
-    if (!box.isConnected) open(true);
+    if (!box.isConnected) open();
   }
   function close() {
     box.classList.remove("on");
@@ -203,17 +203,8 @@
     setTimeout(() => box.remove(), 500);
     schedule(EVERY);
   }
-  // Phones, New Year theme: when the pop-up opens by itself it shows only the small offer card;
-  // the form comes after a tap on its button. "Book free consultation" buttons go straight to the form.
-  const card = box.querySelector(".hpop-card");
-  const go = box.querySelector(".dv-go");
-  if (go) go.addEventListener("click", () => {
-    card.classList.remove("dv-step1");
-    card.scrollTop = 0;
-  });
-  function open(offerFirst) {
+  function open() {
     if (box.isConnected && box.classList.contains("on")) return;
-    card.classList.toggle("dv-step1", offerFirst === true && !!go);
     // a fresh form each time it opens (it may have been sent before)
     const f = box.querySelector("form");
     f.reset();
